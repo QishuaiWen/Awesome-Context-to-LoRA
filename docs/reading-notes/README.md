@@ -1,0 +1,20 @@
+# Context-to-LoRA paper reading notes
+
+These notes cover 57 papers in the four families and paper order of the [main taxonomy](../../README.md#taxonomy). For each paper, they summarize the contribution, describe **Context source**, **Carrier**, and **Runtime**, and tie the evidence to its evaluation conditions.
+
+| Family | Papers | What to compare |
+|---|---:|---|
+| [Knowledge & Memory Internalization](memory.md) | 21 | What is encoded once, what is retrieved or regenerated per question, and where memory persists across updates. |
+| [Task, Skill & Behavior Conditioning](skills.md) | 21 | How instructions or feedback change behavior, and whether the method compiles, loads, steers, or optimizes at runtime. |
+| [Domain, User & Modality Specialization](specialization.md) | 8 | What the adapter generator reads and what input the adapted model handles. |
+| [Executable Specialists & Weight-Space Programming](specialists.md) | 7 | Which generated objects run independently and which use a shared backbone or interpreter. |
+
+## Compare methods by research question
+
+- **What should be computed once per document?** Compare the reusable document adapters in Doc-to-LoRA and CLIK, the query-specific composition in Doc-to-Atom, and the document-cache reuse with per-query weight generation in Cache2LoRA. Account for document preparation, persistent storage, and per-query work separately. [Doc-to-LoRA](memory.md#doc-to-lora) · [CLIK](memory.md#clik) · [Doc-to-Atom](memory.md#doc-to-atom) · [Cache2LoRA](memory.md#cache2lora)
+- **Where does long-term memory persist?** Trace the recurrent state in RPMem, the episodic buffer and adapter in CLAM, and the gradient-updated LoRA in TMEM. Compare how each method writes new events and accesses older evidence. [RPMem](memory.md#rpmem) · [CLAM](memory.md#weight-space-consolidation) · [TMEM](memory.md#self-evolving-agents)
+- **What does a compiled skill retain?** Compare LatentSkill's text-derived adapter, Skill-to-LoRA's demonstration-trained adapter, and SKILL2STEER's wrong-skill and matched-norm controls. Task success and fidelity to a particular skill are separate measures. [LatentSkill](skills.md#latentskill) · [Skill-to-LoRA](skills.md#skill-to-lora) · [SKILL2STEER](skills.md#skill2steer)
+- **What does test-time adaptation cost?** Compare sampling from predicted LoRA distributions, initializing and then running gradient updates, and using supervisor feedback after a failed rollout. Record the generation, gradient, and interaction costs for the method that incurs them. [Distributions over Weight Updates](skills.md#predict-weight-updates) · [PrimeTTT](skills.md#primettt) · [vSFT](skills.md#vsft)
+- **What does the generated specialist need to run?** Compare a standalone controller, a fuzzy program that runs on a shared interpreter, and a per-input update mounted on a base model. [TeNet](specialists.md#tenet) · [Program-as-Weights](specialists.md#program-as-weights) · [MoEGen](specialists.md#moegen)
+
+Use the [comparison matrix](../comparison.md) to scan the registry labels and the [taxonomy guide](../taxonomy.md) for their definitions.

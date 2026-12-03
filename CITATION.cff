@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If this list is useful in your research, please cite it."
+title: "Awesome Context-to-LoRA"
+type: software
+license: CC0-1.0
+repository-code: "https://github.com/QishuaiWen/Awesome-Context-to-LoRA"
+url: "https://github.com/QishuaiWen/Awesome-Context-to-LoRA"
+authors:
+  - family-names: Wen
+    given-names: Qishuai
+keywords:
+  - hypernetwork
+  - LoRA
+  - context internalization
+  - parameterized memory
+  - Transformer
+  - large language model

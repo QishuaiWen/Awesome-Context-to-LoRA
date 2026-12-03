@@ -1,0 +1,40 @@
+name: Suggest a paper
+description: Suggest a paper for the taxonomy
+title: "[Paper] "
+labels: ["paper suggestion"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Paper title
+      description: Use the full title from the paper, including any subtitle.
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Paper URL
+      description: Link to the publication or preprint.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Why does it belong?
+      description: Describe the Context source, the Carrier the paper produces or studies, and how the carrier is used at Runtime.
+    validations:
+      required: true
+  - type: dropdown
+    id: family
+    attributes:
+      label: Suggested primary family
+      options:
+        - Knowledge & Memory Internalization
+        - Task, Skill & Behavior Conditioning
+        - Domain, User & Modality Specialization
+        - Executable Specialists & Weight-Space Programming
+  - type: input
+    id: code
+    attributes:
+      label: Public code URL
+      description: Include a verified implementation link if available.

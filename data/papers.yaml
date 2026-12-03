@@ -1,0 +1,1530 @@
+schema_version: 2
+last_verified: '2026-11-30'
+scope: 'Context-conditioned parameter generation or parameterized capability: a learned map turns text, memory, skills, profiles,
+  modalities, rules, or trajectories into LoRA-like updates, latent state, adapters, or compact specialist weights.'
+taxonomy:
+- memory
+- skill-behavior
+- domain-modality
+- executable-specialist
+entries:
+- id: generative-adapter
+  short_name: "Generative Adapter"
+  arxiv_id: "2411.05877"
+  arxiv_v1_date: "2024-11-08"
+  arxiv_v1_url: "https://arxiv.org/abs/2411.05877v1"
+  title: 'Generative Adapter: Contextualizing Language Models in Parameters with A Single Forward Pass'
+  year: 2025
+  venue: ICLR
+  scope: precursor
+  primary_category: memory
+  subcategory: document internalization
+  context_source:
+  - document
+  - demonstrations
+  - profile/history
+  context_source_detail: Documents, in-context demonstrations, or prior user conversations
+  carrier:
+  - low-rank-update
+  runtime:
+  - one-shot-reusable
+  - online-update
+  runtime_detail: Accumulate second-order statistics as chunks arrive, refresh the update, and reuse it for later queries
+  role: method
+  paper: https://arxiv.org/abs/2411.05877
+  paper_pdf: https://arxiv.org/pdf/2411.05877
+  code: null
+  status: peer-reviewed
+  notes: Historical or adjacent reference retained from the previous registry.
+- id: streamadapter
+  short_name: "StreamAdapter"
+  arxiv_id: "2411.09289"
+  arxiv_v1_date: "2024-11-14"
+  arxiv_v1_url: "https://arxiv.org/abs/2411.09289v1"
+  title: 'StreamAdapter: Efficient Test Time Adaptation from Contextual Streams'
+  year: 2025
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: streaming memory
+  context_source:
+  - demonstrations
+  - document
+  context_source_detail: Streaming in-context demonstrations or text evicted from a sliding window
+  carrier:
+  - low-rank-update
+  runtime:
+  - recurrent
+  runtime_detail: Update the recurrent state and low-rank weights as context blocks arrive
+  role: memory-system
+  paper: https://arxiv.org/abs/2411.09289
+  paper_pdf: https://arxiv.org/pdf/2411.09289
+  code: null
+  status: preprint
+  notes: Historical or adjacent reference retained from the previous registry.
+- id: shine
+  short_name: "SHINE"
+  arxiv_id: "2602.06358"
+  arxiv_v1_date: "2026-02-06"
+  arxiv_v1_url: "https://arxiv.org/abs/2602.06358v1"
+  title: 'SHINE: A Scalable In-Context Hypernetwork for Mapping Context to LoRA in a Single Pass'
+  year: 2026
+  venue: ICML
+  scope: core
+  primary_category: memory
+  subcategory: document internalization
+  context_source:
+  - document
+  context_source_detail: Source documents or text passages
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  - recurrent
+  runtime_detail: Generate once per context for reuse. SHINE-R processes chunks recurrently and concatenates their LoRAs
+  role: method
+  paper: https://proceedings.mlr.press/v306/liu26ek.html
+  paper_pdf: https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26ek/liu26ek.pdf
+  code: https://github.com/MuLabPKU/SHINE
+  status: peer-reviewed
+  notes: Historical or adjacent reference retained from the previous registry.
+- id: doc-to-lora
+  short_name: "Doc-to-LoRA"
+  arxiv_id: "2602.15902"
+  arxiv_v1_date: "2026-02-13"
+  arxiv_v1_url: "https://arxiv.org/abs/2602.15902v1"
+  title: 'Doc-to-LoRA: Learning to Instantly Internalize Contexts'
+  year: 2026
+  venue: ICML
+  scope: core
+  primary_category: memory
+  subcategory: document internalization
+  context_source:
+  - document
+  - multimodal
+  context_source_detail: Source documents or passages, with visual input in a zero-shot variant
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate a LoRA from the context once and reuse it across questions
+  role: method
+  paper: https://proceedings.mlr.press/v306/charakorn26a.html
+  paper_pdf: https://raw.githubusercontent.com/mlresearch/v306/main/assets/charakorn26a/charakorn26a.pdf
+  code: https://github.com/SakanaAI/doc-to-lora
+  status: peer-reviewed
+  notes: Historical or adjacent reference retained from the previous registry.
+- id: context-distillation
+  short_name: "Context Distillation"
+  arxiv_id: "2605.28889"
+  arxiv_v1_date: "2026-05-27"
+  arxiv_v1_url: "https://arxiv.org/abs/2605.28889v1"
+  title: Context Distillation as Latent Memory Management
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: memory
+  subcategory: document adapter retrieval and gating
+  context_source:
+  - document
+  context_source_detail: Source documents, each distilled separately
+  carrier:
+  - LoRA
+  runtime:
+  - offline-distillation
+  - retrieval-routing
+  runtime_detail: Distill one LoRA per document. Retrieve and route to a single adapter per query, then gate its use
+  role: memory-system
+  paper: https://arxiv.org/abs/2605.28889
+  paper_pdf: https://arxiv.org/pdf/2605.28889
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: self-evolving-agents
+  short_name: "TMEM"
+  arxiv_id: "2606.04536"
+  arxiv_v1_date: "2026-06-03"
+  arxiv_v1_url: "https://arxiv.org/abs/2606.04536v1"
+  title: Scaling Self-Evolving Agents via Parametric Memory
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: self-evolving memory
+  context_source:
+  - trajectory/experience
+  context_source_detail: Agent actions, observations, and feedback distilled into question–answer examples
+  carrier:
+  - LoRA
+  carrier_detail: Fast LoRA with a fixed A factor
+  runtime:
+  - online-update
+  - TTT
+  runtime_detail: At a memory-write boundary, update the LoRA B factor with gradients and use it in later rollout steps
+  role: memory-system
+  paper: https://arxiv.org/abs/2606.04536
+  paper_pdf: https://arxiv.org/pdf/2606.04536
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: doc-to-atom
+  short_name: "Doc-to-Atom"
+  arxiv_id: "2606.12400"
+  arxiv_v1_date: "2026-06-10"
+  arxiv_v1_url: "https://arxiv.org/abs/2606.12400v1"
+  title: 'Doc-to-Atom: Learning to Compile and Compose Memory Atoms'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: memory
+  subcategory: composable memory atoms
+  context_source:
+  - document
+  context_source_detail: Document passages decomposed into typed, evidence-bearing atoms
+  carrier:
+  - micro-LoRA
+  carrier_detail: micro-LoRA with optional micro-KV
+  runtime:
+  - retrieval-composition
+  runtime_detail: Compile document atoms once. Retrieve and compose the relevant atoms for each query
+  role: memory-system
+  paper: https://arxiv.org/abs/2606.12400
+  paper_pdf: https://arxiv.org/pdf/2606.12400
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: user-as-engram
+  short_name: "User as Engram"
+  arxiv_id: "2606.19172"
+  arxiv_v1_date: "2026-06-17"
+  arxiv_v1_url: "https://arxiv.org/abs/2606.19172v1"
+  title: 'User as Engram: Internalizing Per-User Memory as Local Parametric Edits'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: local parametric edits
+  context_source:
+  - profile/history
+  context_source_detail: Per-user facts represented as trigger–answer associations
+  carrier:
+  - Engram-edit
+  carrier_detail: Hash-addressed Engram table edits
+  runtime:
+  - online-update
+  runtime_detail: Write local rows with a closed-form or gradient-based update. Read them by hashed trigger at inference
+  role: memory-system
+  paper: https://arxiv.org/abs/2606.19172
+  paper_pdf: https://arxiv.org/pdf/2606.19172
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: agent-experience
+  short_name: "Experience Distillation"
+  arxiv_id: "2607.21051"
+  arxiv_v1_date: "2026-07-23"
+  arxiv_v1_url: "https://arxiv.org/abs/2607.21051v1"
+  title: Sample-Efficient Learning from Agent Experience
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  secondary_categories:
+  - skill-behavior
+  subcategory: experience distillation
+  context_source:
+  - trajectory/experience
+  context_source_detail: Recorded agent trials used by a teacher to generate decisions at past branch points
+  carrier:
+  - policy-weights
+  carrier_detail: Distilled student policy weights
+  runtime:
+  - offline-distillation
+  runtime_detail: Distill the teacher's decisions offline. A continual variant repeats experience collection and training
+  role: method
+  paper: https://arxiv.org/abs/2607.21051
+  paper_pdf: https://arxiv.org/pdf/2607.21051
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: evolving-context-parameterization
+  short_name: "PLUME"
+  arxiv_id: "2609.14168"
+  arxiv_v1_date: "2026-09-12"
+  arxiv_v1_url: "https://arxiv.org/abs/2609.14168v1"
+  title: Towards Evolving Context Parameterization for Large Language Models
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: evolving context memory
+  context_source:
+  - document
+  - text-evidence
+  context_source_detail: Documents and successive factual corrections
+  carrier:
+  - LoRA
+  carrier_detail: Separate global and local-evidence LoRAs
+  runtime:
+  - online-update
+  - query-conditioned
+  runtime_detail: Refresh the global LoRA after corrections. Select and compile local evidence per query, then fuse the predictions
+  role: memory-system
+  paper: https://arxiv.org/abs/2609.14168
+  paper_pdf: https://arxiv.org/pdf/2609.14168
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: infinite-parameter-llms
+  short_name: "Infinite-Parameter LLMs"
+  arxiv_id: "2609.18842"
+  arxiv_v1_date: "2026-09-16"
+  arxiv_v1_url: "https://arxiv.org/abs/2609.18842v1"
+  title: 'Infinite-Parameter LLMs: Generating and Adapting Weights from Live Data'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: live-data memory
+  context_source:
+  - document
+  context_source_detail: Document passages seed candidate codes. Subsequent turns supply routing evidence
+  carrier:
+  - latent-state
+  - LoRA
+  carrier_detail: Posterior over candidate codes and SHINE-style FFN LoRA
+  runtime:
+  - recurrent
+  runtime_detail: Compile evidence codes once. Update the posterior across turns and apply the selected low-rank weights
+  role: memory-system
+  paper: https://arxiv.org/abs/2609.18842
+  paper_pdf: https://arxiv.org/pdf/2609.18842
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: rpmem
+  short_name: "RPMem"
+  arxiv_id: "2609.23466"
+  arxiv_v1_date: "2026-09-20"
+  arxiv_v1_url: "https://arxiv.org/abs/2609.23466v1"
+  title: 'RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: recurrent cross-session memory
+  context_source:
+  - profile/history
+  context_source_detail: Ordered sessions of user dialogue, task interactions, and agent tool use
+  carrier:
+  - latent-state
+  - LoRA
+  carrier_detail: Persistent latent memory and backbone-specific LoRA
+  runtime:
+  - recurrent
+  runtime_detail: Consolidate the latent memory after each session and decode it to LoRA for the target backbone
+  role: memory-system
+  paper: https://arxiv.org/abs/2609.23466
+  paper_pdf: https://arxiv.org/pdf/2609.23466
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: doc2lora
+  short_name: "Doc2LoRA Embeddings"
+  arxiv_id: "2609.38374"
+  arxiv_v1_date: "2026-09-29"
+  arxiv_v1_url: "https://arxiv.org/abs/2609.38374v1"
+  title: Doc2LoRA Provides Decodable Representations of Scientific Ideas
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: memory
+  subcategory: decodable document representations
+  context_source:
+  - document
+  context_source_detail: Documents, especially scientific abstracts used for retrieval and idea composition
+  carrier:
+  - latent-state
+  - LoRA
+  carrier_detail: Decodable document embedding and LoRA
+  runtime:
+  - one-shot-reusable
+  - composition
+  runtime_detail: Encode documents once. Retrieve, average, or interpolate embeddings, then decode selected representations to LoRA
+  role: analysis
+  paper: https://arxiv.org/abs/2609.38374
+  paper_pdf: https://arxiv.org/pdf/2609.38374
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: internalizer
+  short_name: "Internalizer"
+  arxiv_id: "2610.11715"
+  arxiv_v1_date: "2026-10-08"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.11715v1"
+  title: 'Internalizer: Portable Context-to-Parameter Mapping for Very Large Language Models'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: memory
+  subcategory: portable context mapping
+  context_source:
+  - document
+  context_source_detail: Plain-text documents, including articles and books
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate LoRA blocks for document chunks and concatenate them into a reusable adapter
+  role: method
+  paper: https://arxiv.org/abs/2610.11715
+  paper_pdf: https://arxiv.org/pdf/2610.11715
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: dppm
+  short_name: "DPPM"
+  arxiv_id: "2610.11776"
+  arxiv_v1_date: "2026-10-08"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.11776v1"
+  title: 'DPPM: Dual-Path Parametric Memory for Personalized Language Models'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: memory
+  subcategory: personalized parametric memory
+  context_source:
+  - profile/history
+  context_source_detail: User interaction history with preferences and later corrections
+  carrier:
+  - latent-state
+  - LoRA
+  carrier_detail: Pooled evidence and recurrent associative state decoded to LoRA
+  runtime:
+  - recurrent
+  runtime_detail: Pool evidence and run ordered delta updates over the history, then decode the fused state to LoRA
+  role: memory-system
+  paper: https://arxiv.org/abs/2610.11776
+  paper_pdf: https://arxiv.org/pdf/2610.11776
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: context-into-weights
+  short_name: "Context-as-Weights"
+  arxiv_id: "2610.17686"
+  arxiv_v1_date: "2026-10-13"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.17686v1"
+  title: 'Encoding Context into LLM Weights: What Makes It Context?'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: context boundary analysis
+  context_source:
+  - document
+  - text-evidence
+  context_source_detail: Document or text blocks, including facts or unanswered questions, associated with an identifier
+  carrier:
+  - fast-weights
+  carrier_detail: Direct updates to the final FFN's original weights
+  runtime:
+  - TTT
+  - one-shot-reusable
+  runtime_detail: Optimize the selected weights on each context chunk. Invoke the encoded context by ID and reset the weights after use
+  role: analysis
+  paper: https://arxiv.org/abs/2610.17686
+  paper_pdf: https://arxiv.org/pdf/2610.17686
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: cache2lora
+  short_name: "Cache2LoRA"
+  arxiv_id: "2610.24107"
+  arxiv_v1_date: "2026-10-16"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.24107v1"
+  title: 'Cache2LoRA: Understanding and Improving Context Internalization'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: memory
+  subcategory: query-conditioned memory
+  context_source:
+  - document
+  - query
+  context_source_detail: Source document represented by its KV cache, plus the current question
+  carrier:
+  - LoRA
+  runtime:
+  - query-conditioned
+  runtime_detail: Reuse the document KV cache and generate a LoRA per question. A hybrid variant also reads selected document KV
+  role: method
+  paper: https://arxiv.org/abs/2610.24107
+  paper_pdf: https://arxiv.org/pdf/2610.24107
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: clik
+  short_name: "CLIK"
+  arxiv_id: "2610.38356"
+  arxiv_v1_date: "2026-10-28"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.38356v1"
+  title: 'Encode Once, Answer Many: Internalizing Context via Parametric Flow'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: memory
+  subcategory: encode-once answer-many
+  context_source:
+  - document
+  context_source_detail: Document passages encoded as cross-layer hidden states
+  carrier:
+  - LoRA
+  carrier_detail: FFN LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate the adapter once per document and reuse it across questions
+  role: method
+  paper: https://arxiv.org/abs/2610.38356
+  paper_pdf: https://arxiv.org/pdf/2610.38356
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: recursive-state-augmented-lm
+  short_name: "Recursive SALM"
+  arxiv_id: "2611.16375"
+  arxiv_v1_date: "2026-11-12"
+  arxiv_v1_url: "https://arxiv.org/abs/2611.16375v1"
+  title: 'Recursive State-Augmented Language Models: Persistent Latent-State Adaptation of Pretrained Language Models'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: persistent latent state
+  context_source:
+  - profile/history
+  context_source_detail: Sequential observations, including completed question–answer turns
+  carrier:
+  - latent-state
+  - LoRA
+  carrier_detail: Persistent latent state with a gated LoRA readout
+  runtime:
+  - recurrent
+  runtime_detail: Update state after each observation and use it to condition later predictions. Other readout interfaces are also evaluated
+  role: memory-system
+  paper: https://arxiv.org/abs/2611.16375
+  paper_pdf: https://arxiv.org/pdf/2611.16375
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: weight-space-consolidation
+  short_name: "CLAM"
+  arxiv_id: "2611.20759"
+  arxiv_v1_date: "2026-11-16"
+  arxiv_v1_url: "https://arxiv.org/abs/2611.20759v1"
+  title: Instant Weight-Space Consolidation for Long-Term Memory in LLMs
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: long-term consolidation
+  context_source:
+  - profile/history
+  context_source_detail: Past conversation sessions encoded from backbone activations
+  carrier:
+  - latent-state
+  - LoRA
+  carrier_detail: Recurrent latent workspace and FFN LoRA
+  runtime:
+  - recurrent
+  - one-shot-reusable
+  runtime_detail: Consolidate each session in a forward pass. Reuse the cached LoRA and retrieve verbatim evidence per query
+  role: memory-system
+  paper: https://arxiv.org/abs/2611.20759
+  paper_pdf: https://arxiv.org/pdf/2611.20759
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: latent-merger
+  short_name: "Latent Merger"
+  arxiv_id: "2611.33048"
+  arxiv_v1_date: "2026-11-24"
+  arxiv_v1_url: "https://arxiv.org/abs/2611.33048v1"
+  title: 'Latent Merger: Latent-Space Composition of Hypernetwork-Generated LoRAs'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: latent-space merging of document LoRAs
+  context_source:
+  - document
+  context_source_detail: A given set of source documents
+  carrier:
+  - LoRA
+  runtime:
+  - composition
+  - one-shot-reusable
+  runtime_detail: Merge document embeddings and decode a single fixed-rank LoRA for the document set
+  role: method
+  paper: https://arxiv.org/abs/2611.33048
+  paper_pdf: https://arxiv.org/pdf/2611.33048
+  code: null
+  status: preprint
+  notes: Historical or adjacent reference retained from the previous registry.
+- id: icm-lora
+  short_name: "ICM-LoRA"
+  arxiv_id: "2501.17635"
+  arxiv_v1_date: "2025-01-29"
+  arxiv_v1_url: "https://arxiv.org/abs/2501.17635v1"
+  title: 'ICM-LoRA: In-Context Meta LoRA Generation'
+  year: 2025
+  venue: IJCAI
+  scope: precursor
+  primary_category: skill-behavior
+  subcategory: task-conditioned generation
+  context_source:
+  - task-description
+  - demonstrations
+  - multimodal
+  context_source_detail: Task descriptions or visual examples encoded as task vectors
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Sample a task-conditioned LoRA with a conditional VAE and reuse it for that task
+  role: method
+  paper: https://arxiv.org/abs/2501.17635
+  paper_pdf: https://arxiv.org/pdf/2501.17635
+  code: https://github.com/YihuaJerry/ICM-LoRA
+  status: peer-reviewed
+  notes: Historical or adjacent reference retained from the previous registry.
+- id: text-to-lora
+  short_name: "Text-to-LoRA"
+  arxiv_id: "2506.06105"
+  arxiv_v1_date: "2025-06-06"
+  arxiv_v1_url: "https://arxiv.org/abs/2506.06105v1"
+  title: 'Text-to-LoRA: Instant Transformer Adaption'
+  year: 2025
+  venue: ICML
+  scope: core
+  primary_category: skill-behavior
+  subcategory: task-conditioned LoRA generation
+  context_source:
+  - task-description
+  context_source_detail: Natural-language task descriptions, or task IDs for reconstructing known adapters
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate one LoRA per task condition and reuse it across task inputs
+  role: method
+  paper: https://arxiv.org/abs/2506.06105
+  paper_pdf: https://arxiv.org/pdf/2506.06105
+  code: https://github.com/SakanaAI/text-to-lora
+  status: peer-reviewed
+  notes: Historical or adjacent reference retained from the previous registry.
+- id: lora-gen
+  short_name: "LoRA-Gen"
+  arxiv_id: "2506.11638"
+  arxiv_v1_date: "2025-06-13"
+  arxiv_v1_url: "https://arxiv.org/abs/2506.11638v1"
+  title: 'LoRA-Gen: Specializing Large Language Model via Online LoRA Generation'
+  year: 2025
+  venue: ICML
+  scope: adjacent
+  primary_category: skill-behavior
+  subcategory: task-specific edge adaptation
+  context_source:
+  - task-description
+  - demonstrations
+  - instruction/policy
+  context_source_detail: Task-specific system prompts with descriptions, few-shot examples, role instructions, or conversation formats
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Assemble a task LoRA from routed experts in the cloud, then merge it into the edge model for reuse
+  role: method
+  paper: https://proceedings.mlr.press/v267/xiao25e.html
+  paper_pdf: https://raw.githubusercontent.com/mlresearch/v267/main/assets/xiao25e/xiao25e.pdf
+  code: null
+  status: peer-reviewed
+  notes: Historical or adjacent reference retained from the previous registry.
+- id: zhyper
+  short_name: "Zhyper"
+  arxiv_id: "2510.19733"
+  arxiv_v1_date: "2025-10-22"
+  arxiv_v1_url: "https://arxiv.org/abs/2510.19733v1"
+  title: 'Zhyper: Factorized Hypernetworks for Conditioned LLM Fine-Tuning'
+  year: 2025
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: factorized generation
+  context_source:
+  - task-description
+  - instruction/policy
+  context_source_detail: Descriptions of target tasks or cultural norms and values
+  carrier:
+  - LoRA
+  carrier_detail: LoRA with shared factors and context-dependent modulation
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate the modulation coefficients once per condition and reuse the resulting update
+  role: method
+  paper: http://arxiv.org/abs/2510.19733
+  paper_pdf: https://arxiv.org/pdf/2510.19733
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: learn-to-learn
+  short_name: "MeGan"
+  arxiv_id: "2605.01973"
+  arxiv_v1_date: "2026-05-03"
+  arxiv_v1_url: "https://arxiv.org/abs/2605.01973v1"
+  title: 'Learn-To-Learn on Arbitrary Textual Conditioning: A Hypernetwork-Driven Meta-Gated LLM'
+  year: 2026
+  venue: peer-reviewed venue
+  scope: core
+  primary_category: skill-behavior
+  subcategory: arbitrary textual conditioning
+  context_source:
+  - task-description
+  - instruction/policy
+  context_source_detail: Text describing a task, domain, persona, style, sentiment, or emotion
+  carrier:
+  - FFN-gate
+  carrier_detail: Layerwise β-SwiGLU gates
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Predict the gate parameters from the text condition and apply them across inputs with that condition
+  role: method
+  paper: https://proceedings.mlr.press/v306/ji26i.html
+  paper_pdf: https://raw.githubusercontent.com/mlresearch/v306/main/assets/ji26i/ji26i.pdf
+  code: https://github.com/AaronJi/MeGan
+  status: peer-reviewed
+  notes: Classified from the supplied corpus.
+- id: agentic-weight-updates
+  short_name: "TFlow"
+  arxiv_id: "2605.13839"
+  arxiv_v1_date: "2026-05-13"
+  arxiv_v1_url: "https://arxiv.org/abs/2605.13839v1"
+  title: 'Good Agentic Friends Do Not Just Give Verbal Advice: They Can Update Your Weights'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: skill-behavior
+  subcategory: weight-space multi-agent communication
+  context_source:
+  - query
+  - instruction/policy
+  context_source_detail: Current question and sender role prompts, encoded as sender hidden states
+  carrier:
+  - LoRA
+  runtime:
+  - query-conditioned
+  runtime_detail: Generate and fuse sender-specific LoRA updates for the question, then remove the patch after answering
+  role: behavior-control
+  paper: https://arxiv.org/abs/2605.13839
+  paper_pdf: https://arxiv.org/pdf/2605.13839
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: prompt2fingerprint
+  short_name: "Prompt2Fingerprint"
+  arxiv_id: "2605.18474"
+  arxiv_v1_date: "2026-05-18"
+  arxiv_v1_url: "https://arxiv.org/abs/2605.18474v1"
+  title: 'Prompt2Fingerprint: Plug-and-Play LLM Fingerprinting via Text-to-Weight Generation'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: model fingerprinting
+  context_source:
+  - rules/specification
+  context_source_detail: Text specifying a fingerprint's trigger and target response
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate and attach a reusable LoRA. Probe the resulting model with the trigger to verify the fingerprint
+  role: behavior-control
+  paper: https://arxiv.org/abs/2605.18474
+  paper_pdf: https://arxiv.org/pdf/2605.18474
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: latentskill
+  short_name: "LatentSkill"
+  arxiv_id: "2606.06087"
+  arxiv_v1_date: "2026-06-04"
+  arxiv_v1_url: "https://arxiv.org/abs/2606.06087v1"
+  title: 'LatentSkill: From In-Context Textual Skills to In-Weight Latent Skills for LLM Agents'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: skill compilation
+  context_source:
+  - skill
+  context_source_detail: Natural-language skill documents
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  - composition
+  runtime_detail: Compile skill documents into reusable LoRAs. Select or combine skills at inference
+  role: behavior-control
+  paper: https://arxiv.org/abs/2606.06087
+  paper_pdf: https://arxiv.org/pdf/2606.06087
+  code: https://github.com/yuaofan0-oss/LatentSkill
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: skill-to-lora
+  short_name: "Skill-to-LoRA"
+  arxiv_id: "2606.16769"
+  arxiv_v1_date: "2026-06-15"
+  arxiv_v1_url: "https://arxiv.org/abs/2606.16769v1"
+  title: 'Skill-to-LoRA: From Using Skills to Learning Behaviors for Token-Efficient LLM Agents'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: behavior compilation
+  context_source:
+  - skill
+  - demonstrations
+  context_source_detail: Skill documents used to synthesize task–target response training pairs
+  carrier:
+  - LoRA
+  runtime:
+  - offline-training
+  - one-shot-reusable
+  runtime_detail: Train one LoRA per skill offline, then load it by skill ID
+  role: behavior-control
+  paper: https://arxiv.org/abs/2606.16769
+  paper_pdf: https://arxiv.org/pdf/2606.16769
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: parametric-skills
+  short_name: "Parametric Skills"
+  arxiv_id: "2606.30015"
+  arxiv_v1_date: "2026-06-29"
+  arxiv_v1_url: "https://arxiv.org/abs/2606.30015v1"
+  title: Parametric Skills
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: skill compilation
+  context_source:
+  - skill
+  - verbal-feedback
+  context_source_detail: Skill documents, including skills revised from task feedback
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  - online-update
+  - composition
+  runtime_detail: Compile and reuse skill LoRAs. An online variant recompiles revised skills and merges them across tasks
+  role: behavior-control
+  paper: https://arxiv.org/abs/2606.30015
+  paper_pdf: https://arxiv.org/pdf/2606.30015
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: compliance2lora
+  short_name: "Compliance2LoRA"
+  arxiv_id: "2607.27594"
+  arxiv_v1_date: "2026-07-30"
+  arxiv_v1_url: "https://arxiv.org/abs/2607.27594v1"
+  title: 'Compliance2LoRA: Personalizable On-Demand Safety Alignment on Arbitrary Policy Subsets via Hypernetwork-Generated
+    LoRA Adapters'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: policy conditioning
+  context_source:
+  - instruction/policy
+  context_source_detail: Descriptions of the selected safety policies
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate a LoRA for the chosen policy subset and reuse it across requests
+  role: behavior-control
+  paper: https://arxiv.org/abs/2607.27594
+  paper_pdf: https://arxiv.org/pdf/2607.27594
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: kv-skill
+  short_name: "KV-Skill"
+  arxiv_id: "2608.05475"
+  arxiv_v1_date: "2026-08-05"
+  arxiv_v1_url: "https://arxiv.org/abs/2608.05475v1"
+  title: 'KV-Skill: Forging Expertise in the Model''s Native Language'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: skill internalization
+  context_source:
+  - skill
+  - reward
+  context_source_detail: Authored skill text, or task outcomes for the reward-trained variant
+  carrier:
+  - operator
+  carrier_detail: External factorized associative operator
+  runtime:
+  - offline-training
+  - one-shot-reusable
+  runtime_detail: Load an operator prepared through text conversion and registration or through reward training
+  role: behavior-control
+  paper: https://arxiv.org/abs/2608.05475
+  paper_pdf: https://arxiv.org/pdf/2608.05475
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: predict-weight-updates
+  short_name: "Weight Update Distributions"
+  arxiv_id: "2610.01934"
+  arxiv_v1_date: "2026-10-01"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.01934v1"
+  title: Learning to Predict Distributions over Weight Updates for Test-Time Adaptation
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: test-time adaptation
+  context_source:
+  - query
+  context_source_detail: Current input query
+  carrier:
+  - LoRA
+  runtime:
+  - query-conditioned
+  runtime_detail: Predict a query-specific LoRA distribution and apply its mean or a sample
+  role: analysis
+  paper: https://arxiv.org/abs/2610.01934
+  paper_pdf: https://arxiv.org/pdf/2610.01934
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: hyperthink
+  short_name: "HyperThink"
+  arxiv_id: "2610.03039"
+  arxiv_v1_date: "2026-10-02"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.03039v1"
+  title: 'HyperThink: Text-to-Parameter Hypernetworks for Efficient Reasoning'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: reasoning specialization
+  context_source:
+  - query
+  context_source_detail: Current reasoning question
+  carrier:
+  - bias-update
+  runtime:
+  - query-conditioned
+  runtime_detail: Predict and apply a bias update for each question
+  role: method
+  paper: https://arxiv.org/abs/2610.03039
+  paper_pdf: https://arxiv.org/pdf/2610.03039
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: style-adapter-prediction
+  short_name: "Author-Style Transfer"
+  arxiv_id: "2610.03163"
+  arxiv_v1_date: "2026-10-02"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.03163v1"
+  title: Predicting Steering Vectors and Adapter Weights for Few-Shot Author-Style Transfer
+  year: 2026
+  venue: peer-reviewed venue
+  scope: core
+  primary_category: skill-behavior
+  secondary_categories:
+  - domain-modality
+  subcategory: author-style transfer
+  context_source:
+  - demonstrations
+  - profile/history
+  context_source_detail: Three reference abstracts by the target author
+  carrier:
+  - LoRA
+  - activation-shift
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Predict a LoRA or a steering vector from the references and reuse it across writing requests
+  role: behavior-control
+  paper: https://doi.org/10.18653/2026.wnut-1.17
+  paper_pdf: https://aclanthology.org/2026.wnut-1.17.pdf
+  code: null
+  status: peer-reviewed
+  notes: Classified from the supplied corpus.
+- id: dial
+  short_name: "DIAL"
+  arxiv_id: "2610.31438"
+  arxiv_v1_date: "2026-10-22"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.31438v1"
+  title: 'DIAL: Steerable Language Models with Distilled Instruction-Adherence Levels'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: instruction adherence
+  context_source:
+  - instruction/policy
+  context_source_detail: Instruction text and desired adherence level. Current and recent activations condition each edit
+  carrier:
+  - activation-shift
+  carrier_detail: Classifier-based activation edits
+  runtime:
+  - step-conditioned
+  runtime_detail: Cache the instruction representation, then compute a new activation edit at each token
+  role: behavior-control
+  paper: https://arxiv.org/abs/2610.31438
+  paper_pdf: https://arxiv.org/pdf/2610.31438
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: skill2steer
+  short_name: "SKILL2STEER"
+  arxiv_id: "2611.04497"
+  arxiv_v1_date: "2026-11-03"
+  arxiv_v1_url: "https://arxiv.org/abs/2611.04497v1"
+  title: 'SKILL2STEER: One-Pass Hypernetwork for Mapping Natural-Language Skills to Low-Rank Post-Block Activation Shifts'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: activation steering
+  context_source:
+  - skill
+  context_source_detail: Natural-language retrieval-agent skill documents
+  carrier:
+  - activation-shift
+  carrier_detail: Nonlinear low-rank activation shift after transformer blocks
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Compile the skill once for reuse, with optional stepwise control of injection strength
+  role: behavior-control
+  paper: https://arxiv.org/abs/2611.04497
+  paper_pdf: https://arxiv.org/pdf/2611.04497
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: vsft
+  short_name: "vSFT"
+  arxiv_id: "2611.34440"
+  arxiv_v1_date: "2026-11-25"
+  arxiv_v1_url: "https://arxiv.org/abs/2611.34440v1"
+  title: 'vSFT: Learning to Verbally Tune Agents at Test Time'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: skill-behavior
+  subcategory: verbal test-time tuning
+  context_source:
+  - instruction/policy
+  - demonstrations
+  - verbal-feedback
+  context_source_detail: System prompt, few-shot demonstrations, and a bounded history of verbal skills and reflections
+  carrier:
+  - LoRA
+  runtime:
+  - online-update
+  runtime_detail: After a failed trial, regenerate and replace the LoRA from supervisor feedback in a forward pass without gradient updates
+  role: behavior-control
+  paper: https://arxiv.org/abs/2611.34440
+  paper_pdf: https://arxiv.org/pdf/2611.34440
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: hyperlora
+  short_name: "HyperLoRA"
+  arxiv_id: null
+  arxiv_v1_date: null
+  arxiv_v1_url: null
+  arxiv_date_note: "No matching arXiv preprint confirmed; consult the publication link."
+  title: 'HyperLoRA: Efficient Cross-task Generalization via Constrained Low-Rank Adapters Generation'
+  year: 2024
+  venue: Findings of EMNLP
+  scope: precursor
+  primary_category: skill-behavior
+  subcategory: few-shot task adaptation
+  context_source:
+  - task-description
+  - demonstrations
+  context_source_detail: Task instruction and few-shot demonstrations
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate a LoRA once per task for reuse. Further few-shot tuning is optional
+  role: method
+  paper: https://aclanthology.org/2024.findings-emnlp.956/
+  paper_pdf: https://aclanthology.org/2024.findings-emnlp.956.pdf
+  code: null
+  status: peer-reviewed
+  notes: Historical or adjacent reference retained from the previous registry.
+- id: loragen-structure-aware
+  short_name: "LoRAGen"
+  arxiv_id: null
+  arxiv_v1_date: null
+  arxiv_v1_url: null
+  arxiv_date_note: "No matching arXiv preprint confirmed; consult the publication link."
+  title: 'LoRAGen: Structure-Aware Weight Space Learning for LoRA Generation'
+  year: 2026
+  venue: peer-reviewed venue
+  scope: core
+  primary_category: skill-behavior
+  subcategory: weight-space generation
+  context_source:
+  - task-description
+  context_source_detail: Natural-language task descriptions
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Sample a task-conditioned weight representation with latent diffusion, decode it to LoRA, and reuse it
+  role: method
+  paper: https://proceedings.iclr.cc/paper_files/paper/2026/hash/fc7c087b5e965075c8946b9ff57e3d64-Abstract-Conference.html
+  paper_pdf: https://proceedings.iclr.cc/paper_files/paper/2026/file/fc7c087b5e965075c8946b9ff57e3d64-Paper-Conference.pdf
+  code: null
+  status: peer-reviewed
+  notes: Classified from the supplied corpus.
+- id: primettt
+  short_name: "PrimeTTT"
+  arxiv_id: null
+  arxiv_v1_date: null
+  arxiv_v1_url: null
+  arxiv_date_note: "No matching arXiv preprint confirmed; consult the publication link."
+  title: 'PrimeTTT: Priming Test-Time Training for LLMs via Meta-Learned Initialization'
+  year: 2026
+  venue: peer-reviewed venue
+  scope: adjacent
+  primary_category: skill-behavior
+  subcategory: meta-initialized TTT
+  context_source:
+  - prompt
+  context_source_detail: Current long-context test prompt
+  carrier:
+  - LoRA
+  runtime:
+  - TTT
+  runtime_detail: Initialize a prompt-specific LoRA, optimize its B factor with self-supervised SGD, and discard it after answering
+  role: method
+  paper: https://aclanthology.org/2026.emnlp-main.271/
+  paper_pdf: https://aclanthology.org/2026.emnlp-main.271.pdf
+  code: null
+  status: peer-reviewed
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: profile-to-peft
+  short_name: "Profile-to-PEFT"
+  arxiv_id: "2510.16282"
+  arxiv_v1_date: "2025-10-18"
+  arxiv_v1_url: "https://arxiv.org/abs/2510.16282v1"
+  title: Instant Personalized Large Language Model Adaptation via Hypernetwork
+  year: 2025
+  venue: arXiv
+  scope: core
+  primary_category: domain-modality
+  subcategory: personalization
+  context_source:
+  - profile/history
+  context_source_detail: A fixed user profile, or a history summary plus past interactions retrieved for the current request
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  - query-conditioned
+  runtime_detail: Reuse the LoRA for a fixed profile, or generate it from the profile assembled for the current request
+  role: domain-adaptation
+  paper: https://arxiv.org/abs/2510.16282
+  paper_pdf: https://arxiv.org/pdf/2510.16282
+  code: https://github.com/TamSiuhin/P2P
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: hyperalign
+  short_name: "HyperAlign"
+  arxiv_id: "2601.15968"
+  arxiv_v1_date: "2026-01-22"
+  arxiv_v1_url: "https://arxiv.org/abs/2601.15968v1"
+  title: 'HyperAlign: Hypernetwork for Efficient Test-Time Alignment of Diffusion Models'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: domain-modality
+  subcategory: diffusion alignment
+  context_source:
+  - prompt
+  - denoising-state
+  context_source_detail: Generation prompt, initial noise or current denoising latent, and timestep
+  carrier:
+  - LoRA
+  runtime:
+  - step-conditioned
+  - instance-conditioned
+  runtime_detail: Generate LoRA at each denoising step by default, at selected stages, or once at the start of a sample
+  role: domain-adaptation
+  paper: http://arxiv.org/abs/2601.15968
+  paper_pdf: https://arxiv.org/pdf/2601.15968
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: code2lora
+  short_name: "Code2LoRA"
+  arxiv_id: "2606.06492"
+  arxiv_v1_date: "2026-06-04"
+  arxiv_v1_url: "https://arxiv.org/abs/2606.06492v1"
+  title: 'Code2LoRA: Hypernetwork-Generated Adapters for Code Language Models under Software Evolution'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: domain-modality
+  subcategory: repository adaptation
+  context_source:
+  - code
+  context_source_detail: Repository source snapshots or chronological production-code diffs
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  - recurrent
+  runtime_detail: Compile once per snapshot in Static, or update the GRU state and refresh the LoRA per commit in Evo
+  role: domain-adaptation
+  paper: https://arxiv.org/abs/2606.06492
+  paper_pdf: https://arxiv.org/pdf/2606.06492
+  code: https://lilianahotsko.com/Code2LoRA/
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: prompt2effect
+  short_name: "Prompt2Effect"
+  arxiv_id: "2606.13971"
+  arxiv_v1_date: "2026-06-11"
+  arxiv_v1_url: "https://arxiv.org/abs/2606.13971v1"
+  title: 'Prompt2Effect: Training-Free Image-to-Video Model Specialization via LoRA Generation'
+  year: 2026
+  venue: peer-reviewed venue
+  scope: adjacent
+  primary_category: domain-modality
+  subcategory: non-language modality specialization
+  context_source:
+  - task-description
+  context_source_detail: Text describing the video effect plus frozen base-weight tokens. The source image goes to the video model
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  - TTT
+  runtime_detail: Generate and reuse one LoRA per effect, with optional test-time gradient refinement
+  role: domain-adaptation
+  paper: https://doi.org/10.1007/978-3-032-37383-0_28
+  paper_pdf: https://arxiv.org/pdf/2606.13971
+  code: null
+  status: peer-reviewed
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: personalization-hypernetwork
+  short_name: "On-device Personalization"
+  arxiv_id: "2609.24979"
+  arxiv_v1_date: "2026-09-21"
+  arxiv_v1_url: "https://arxiv.org/abs/2609.24979v1"
+  title: LoRA-generating hypernetworks for efficient on-device LLM generative personalization
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: domain-modality
+  subcategory: on-device personalization
+  context_source:
+  - profile/history
+  - demonstrations
+  context_source_detail: Representative examples of a user's requests and desired responses
+  carrier:
+  - LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate a personalized LoRA once or infrequently on-device and reuse it for later requests
+  role: domain-adaptation
+  paper: https://arxiv.org/abs/2609.24979
+  paper_pdf: https://arxiv.org/pdf/2609.24979
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: audio-adapter-generation
+  short_name: "T2L-ICAG"
+  arxiv_id: "2610.34413"
+  arxiv_v1_date: "2026-10-25"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.34413v1"
+  title: In-Context Adapter Generation for Compositional Generalization in Large Audio Language Models
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: domain-modality
+  subcategory: instruction-conditioned audio adaptation
+  context_source:
+  - task-description
+  context_source_detail: Text task instruction. The adapted model reads the audio
+  carrier:
+  - LoRA
+  runtime:
+  - instance-conditioned
+  runtime_detail: Generate a LoRA for the requested instruction. The same instruction can reuse the same weights
+  role: domain-adaptation
+  paper: https://arxiv.org/abs/2610.34413
+  paper_pdf: https://arxiv.org/pdf/2610.34413
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: wasp
+  short_name: "WASP"
+  arxiv_id: "2611.30134"
+  arxiv_v1_date: "2026-11-23"
+  arxiv_v1_url: "https://arxiv.org/abs/2611.30134v1"
+  title: 'WASP: Continual Weight Adaptation for Streaming LLM Personalization'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: domain-modality
+  subcategory: streaming personalization
+  context_source:
+  - profile/history
+  context_source_detail: Chronological chunks of user query–response interactions
+  carrier:
+  - latent-state
+  - LoRA
+  carrier_detail: Persistent preference tokens and personalized LoRA
+  runtime:
+  - one-shot-reusable
+  - recurrent
+  runtime_detail: Generate from the full history or refresh from a recurrent state. An optional surprise threshold batches updates
+  role: domain-adaptation
+  paper: https://arxiv.org/abs/2611.30134
+  paper_pdf: https://arxiv.org/pdf/2611.30134
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: timeseries-text-conditioned-lora
+  short_name: "C2LoRA-TS"
+  arxiv_id: "2611.34206"
+  arxiv_v1_date: "2026-11-25"
+  arxiv_v1_url: "https://arxiv.org/abs/2611.34206v1"
+  title: Text-Conditioned Low-Rank Adaptation of Time-Series Foundation Models for Multimodal Forecasting
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: domain-modality
+  subcategory: multimodal forecasting
+  context_source:
+  - text-evidence
+  context_source_detail: External text facts available at forecast time. The forecaster reads the numerical history
+  carrier:
+  - LoRA
+  runtime:
+  - instance-conditioned
+  runtime_detail: Generate a temporary LoRA for the current forecast. Use the base model when text is absent
+  role: domain-adaptation
+  paper: https://arxiv.org/abs/2611.34206
+  paper_pdf: https://arxiv.org/pdf/2611.34206
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus.
+- id: tenet
+  short_name: "TeNet"
+  arxiv_id: "2601.15912"
+  arxiv_v1_date: "2026-01-22"
+  arxiv_v1_url: "https://arxiv.org/abs/2601.15912v1"
+  title: 'TeNet: Text-to-Network for Compact Policy Synthesis'
+  year: 2026
+  venue: peer-reviewed venue
+  scope: core
+  primary_category: executable-specialist
+  subcategory: policy synthesis
+  context_source:
+  - task-description
+  context_source_detail: Natural-language robot-control task descriptions
+  carrier:
+  - full-network
+  - policy-weights
+  carrier_detail: Complete compact robot-control policy
+  runtime:
+  - one-shot-reusable
+  - program-synthesis
+  runtime_detail: Instantiate a policy once per task, then run the generated network directly in the control loop
+  role: method
+  paper: https://doi.org/10.24963/ijcai.2026/837
+  paper_pdf: https://www.ijcai.org/proceedings/2026/0837.pdf
+  code: null
+  status: peer-reviewed
+  notes: Classified from the supplied corpus.
+- id: program-as-weights
+  short_name: "Program-as-Weights"
+  arxiv_id: "2607.02512"
+  arxiv_v1_date: "2026-07-02"
+  arxiv_v1_url: "https://arxiv.org/abs/2607.02512v1"
+  title: 'Program-as-Weights: A Programming Paradigm for Fuzzy Functions'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: executable-specialist
+  subcategory: programmatic weights
+  context_source:
+  - rules/specification
+  context_source_detail: Natural-language fuzzy-function specification and its generated pseudo-program
+  carrier:
+  - LoRA
+  carrier_detail: LoRA plus a discrete pseudo-program
+  runtime:
+  - program-synthesis
+  - one-shot-reusable
+  runtime_detail: Compile once per function. Execute repeatedly with the LoRA and pseudo-program on a frozen shared interpreter
+  role: method
+  paper: https://arxiv.org/abs/2607.02512
+  paper_pdf: https://arxiv.org/pdf/2607.02512
+  code: null
+  status: preprint
+  notes: The primary implementation combines LoRA with a discrete program executed by a frozen shared interpreter.
+- id: model-of-models
+  short_name: "Model of Models"
+  arxiv_id: "2608.21386"
+  arxiv_v1_date: "2026-07-20"
+  arxiv_v1_url: "https://arxiv.org/abs/2608.21386v1"
+  title: 'Model of Models: When Does Emitting a Specialist Beat Attending, Adapting, or Tuning? A Controlled Cross-Domain Study of Amortized Weight Generation'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: executable-specialist
+  subcategory: specialist emission study
+  context_source:
+  - demonstrations
+  - trajectory/experience
+  - document
+  context_source_detail: Few-shot support examples, an initial RL rollout, or a text prefix, depending on the task
+  carrier:
+  - full-network
+  - FiLM
+  - LoRA
+  carrier_detail: Complete small-network weights, FiLM modulation, or LoRA
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate the specialist or adaptation once per support context and reuse it for held-out inputs
+  role: analysis
+  paper: https://arxiv.org/abs/2608.21386
+  paper_pdf: https://arxiv.org/pdf/2608.21386
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: moegen
+  short_name: "MoEGen"
+  arxiv_id: "2608.03275"
+  arxiv_v1_date: "2026-08-04"
+  arxiv_v1_url: "https://arxiv.org/abs/2608.03275v1"
+  title: 'MoEGen: Mixture-of-Experts for Instance-Adaptive LoRA Generation'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: executable-specialist
+  secondary_categories:
+  - skill-behavior
+  subcategory: instance-adaptive generation
+  context_source:
+  - query
+  context_source_detail: Current input prompt
+  carrier:
+  - LoRA
+  runtime:
+  - query-conditioned
+  runtime_detail: Route among expert codes and generate an instance-specific LoRA for the frozen backbone
+  role: method
+  paper: https://arxiv.org/abs/2608.03275
+  paper_pdf: https://arxiv.org/pdf/2608.03275
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: on-the-fly-weight-generation
+  short_name: "ARC-1D Weight Generation"
+  arxiv_id: "2610.00820"
+  arxiv_v1_date: "2026-09-30"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.00820v1"
+  title: 'On-the-fly Weight Generation: A Hypernetwork Proof of Concept on ARC-1D'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: executable-specialist
+  subcategory: support-set-conditioned weight generation
+  context_source:
+  - demonstrations
+  context_source_detail: Support-set input–output examples, optionally with a transformation ID
+  carrier:
+  - full-network
+  carrier_detail: Complete standalone predictor
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Generate the full predictor once per support set and reuse it for new inputs to the same transformation
+  role: method
+  paper: https://arxiv.org/abs/2610.00820
+  paper_pdf: https://arxiv.org/pdf/2610.00820
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: weight-space-policy-programming
+  short_name: "Verified Policy Weights"
+  arxiv_id: "2611.11604"
+  arxiv_v1_date: "2026-11-08"
+  arxiv_v1_url: "https://arxiv.org/abs/2611.11604v1"
+  title: Weight-Space Programming of Policies and Their Verification via Model Checking
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: executable-specialist
+  subcategory: verifiable policy synthesis
+  context_source:
+  - rules/specification
+  context_source_detail: PRISM environment model, PCTL property, and target network interface
+  carrier:
+  - full-network
+  - policy-weights
+  carrier_detail: Complete deterministic policy network
+  runtime:
+  - program-synthesis
+  runtime_detail: Write the policy weights, verify them with model checking, and repair them as needed before deployment
+  role: method
+  paper: https://arxiv.org/abs/2611.11604
+  paper_pdf: https://arxiv.org/pdf/2611.11604
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: rules-to-neural-agents
+  short_name: "Rules-to-Neural Agents"
+  arxiv_id: "2611.16981"
+  arxiv_v1_date: "2026-11-12"
+  arxiv_v1_url: "https://arxiv.org/abs/2611.16981v1"
+  title: 'Compiling Known Rules into Compact Neural Agents: Weight-Space Programming on Unseen Games'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: executable-specialist
+  subcategory: rule compilation
+  context_source:
+  - rules/specification
+  - code
+  context_source_detail: Game mechanics source code, episode rules, and starting observations
+  carrier:
+  - full-network
+  - policy-weights
+  carrier_detail: Complete recurrent policy network
+  runtime:
+  - program-synthesis
+  runtime_detail: Write the policy once or revise it with execution feedback, then deploy the fixed weights
+  role: method
+  paper: https://arxiv.org/abs/2611.16981
+  paper_pdf: https://arxiv.org/pdf/2611.16981
+  code: null
+  status: preprint
+  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.

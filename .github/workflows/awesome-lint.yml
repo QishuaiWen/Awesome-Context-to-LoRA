@@ -1,0 +1,40 @@
+name: Awesome lint
+
+on:
+  push:
+    paths:
+      - README.md
+      - .github/workflows/awesome-lint.yml
+  pull_request:
+    paths:
+      - README.md
+      - .github/workflows/awesome-lint.yml
+
+permissions:
+  contents: read
+
+jobs:
+  awesome-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prepare badge-compatible lint copy
+        run: |
+          cp README.md readme.lint.md
+          cp CONTRIBUTING.md contributing.md
+          python - <<'PY'
+          from pathlib import Path
+          path = Path('readme.lint.md')
+          text = path.read_text(encoding='utf-8')
+          heading = '# Awesome Context-To-LoRA [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)'
+          if text.startswith('# Awesome Context-to-LoRA'):
+              text = text.replace('# Awesome Context-to-LoRA', heading, 1)
+          else:
+              # The public README starts with its self-titled cover image.
+              text = heading + '\n\n' + text
+          path.write_text(text, encoding='utf-8')
+          PY
+      - run: npx --yes awesome-lint readme.lint.md
