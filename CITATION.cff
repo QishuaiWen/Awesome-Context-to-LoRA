@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If this list is useful in your research, please cite it."
 title: "Awesome Context-to-LoRA"
 type: software
-license: CC0-1.0
+license: MIT
 repository-code: "https://github.com/QishuaiWen/Awesome-Context-to-LoRA"
 url: "https://github.com/QishuaiWen/Awesome-Context-to-LoRA"
 authors:
