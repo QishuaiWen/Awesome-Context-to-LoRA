@@ -61,6 +61,7 @@ Documents, interaction histories, live data, or latent states are turned into po
 | Recursive State-Augmented Language Models: Persistent Latent-State Adaptation of Pretrained Language Models | Sequential observations, including completed question–answer turns | Persistent latent state with a gated LoRA readout | Update state after each observation and use it to condition later predictions. Other readout interfaces are also evaluated | [Paper](https://arxiv.org/abs/2611.16375) |
 | Instant Weight-Space Consolidation for Long-Term Memory in LLMs | Past conversation sessions encoded from backbone activations | Recurrent latent workspace and FFN LoRA | Consolidate each session in a forward pass. Reuse the cached LoRA and retrieve verbatim evidence per query | [Paper](https://arxiv.org/abs/2611.20759) |
 | Latent Merger: Latent-Space Composition of Hypernetwork-Generated LoRAs | A given set of source documents | LoRA | Merge document embeddings and decode a single fixed-rank LoRA for the document set | [Paper](https://arxiv.org/abs/2611.33048) |
+| [ReMynd](https://remyndai.com) | Desktop app that gives your computer local photographic memory for you and your AI agents; works with Claude Code, Codex, or any MCP agent. | - | - | [remyndai.com](https://remyndai.com) |
 
 ### Task, Skill & Behavior Conditioning
 
