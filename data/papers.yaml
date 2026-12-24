@@ -247,6 +247,34 @@ entries:
   code: null
   status: preprint
   notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: metis
+  short_name: "Metis"
+  arxiv_id: "2607.26760"
+  arxiv_v1_date: "2026-07-29"
+  arxiv_v1_url: "https://arxiv.org/abs/2607.26760v1"
+  title: 'Metis: Memory Foundation Model'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: native memory with adaptive token selection
+  context_source:
+  - profile/history
+  - trajectory/experience
+  context_source_detail: Interaction histories encoded as selected hidden states
+  carrier:
+  - latent-state
+  carrier_detail: Persistent local memory matrices with memory attention
+  runtime:
+  - recurrent
+  - online-update
+  runtime_detail: Select informative tokens after each interaction and update memory through a gradient-free forward pass
+  role: memory-system
+  paper: https://arxiv.org/abs/2607.26760
+  paper_pdf: https://arxiv.org/pdf/2607.26760
+  code: https://github.com/MemTensor/Metis
+  status: preprint
+  notes: The learned hyper memory parameters stay fixed during interaction. Memory attention reads the evolving local state directly.
 - id: evolving-context-parameterization
   short_name: "PLUME"
   arxiv_id: "2609.14168"
@@ -463,6 +491,34 @@ entries:
   code: null
   status: preprint
   notes: Classified from the supplied corpus.
+- id: memt-1-0
+  short_name: "MemT-1.0"
+  arxiv_id: "2610.26825"
+  arxiv_v1_date: "2026-10-19"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.26825v1"
+  title: 'MemT-1.0: Towards Memory-Native Evolution'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: native memory with token-level updates
+  context_source:
+  - profile/history
+  - trajectory/experience
+  context_source_detail: Completed interaction turns containing user inputs and model responses
+  carrier:
+  - latent-state
+  carrier_detail: Multi-channel recurrent memory matrices with optional storage experts
+  runtime:
+  - recurrent
+  - online-update
+  runtime_detail: Update memory token by token after each turn and read it through memory attention during subsequent inference
+  role: memory-system
+  paper: https://arxiv.org/abs/2610.26825
+  paper_pdf: https://arxiv.org/pdf/2610.26825
+  code: https://github.com/MemTensor/MemT-1.0
+  status: preprint
+  notes: The model reads local memory directly. The main evaluations use one expert per memory layer and study Mixture-of-Storage expansion separately.
 - id: clik
   short_name: "CLIK"
   arxiv_id: "2610.38356"

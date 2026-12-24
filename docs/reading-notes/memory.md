@@ -15,6 +15,7 @@ These papers encode, retrieve, and revise memory. Compare what stays resident be
 - [Doc-to-Atom: Learning to Compile and Compose Memory Atoms](#doc-to-atom)
 - [User as Engram: Internalizing Per-User Memory as Local Parametric Edits](#user-as-engram)
 - [Sample-Efficient Learning from Agent Experience](#agent-experience)
+- [Metis: Memory Foundation Model](#metis)
 - [Towards Evolving Context Parameterization for Large Language Models](#evolving-context-parameterization)
 - [Infinite-Parameter LLMs: Generating and Adapting Weights from Live Data](#infinite-parameter-llms)
 - [RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents](#rpmem)
@@ -23,6 +24,7 @@ These papers encode, retrieve, and revise memory. Compare what stays resident be
 - [DPPM: Dual-Path Parametric Memory for Personalized Language Models](#dppm)
 - [Encoding Context into LLM Weights: What Makes It Context?](#context-into-weights)
 - [Cache2LoRA: Understanding and Improving Context Internalization](#cache2lora)
+- [MemT-1.0: Towards Memory-Native Evolution](#memt-1-0)
 - [Encode Once, Answer Many: Internalizing Context via Parametric Flow](#clik)
 - [Recursive State-Augmented Language Models: Persistent Latent-State Adaptation of Pretrained Language Models](#recursive-state-augmented-lm)
 - [Instant Weight-Space Consolidation for Long-Term Memory in LLMs](#weight-space-consolidation)
@@ -138,6 +140,18 @@ Experience Distillation transfers the benefit of rereading trial-and-error histo
 
 In Table 1, the method retains 64.8% of the in-context learning gain on 749 curated software-engineering tasks and 93.4% on six TaleSuite tasks. The efficiency claim concerns environment interactions. Teacher inference and student optimization still carry a compute cost. [Paper](https://arxiv.org/abs/2607.21051) · [Full text](https://arxiv.org/html/2607.21051), Table 1.
 
+<a name="metis"></a>
+
+### Metis: Memory Foundation Model
+
+Metis learns which parts of a completed interaction to keep. Later queries read that memory directly through an attention branch in the model.
+
+- **Context source** — A learned scorer ranks token positions in the input and response. The writer selects hidden states whose combined importance reaches a threshold and projects them into keys and values.
+- **Carrier** — Each memory layer maintains a local memory matrix and a normalization vector. The hyper memory block supplies the learned parameters for reading and writing, which stay fixed during interaction.
+- **Runtime** — After each interaction, a gated delta update revises the local state without gradients. On later turns, the model combines the memory readout with the output of its original attention layer.
+
+Metis-4B averaged 33.14 across MemOps (Gold), the Metis test set, LoCoMo (Gold), and NextMem. Storing only the final token's hidden state reduced the average to 12.93. Keeping adaptive selection and replacing the gated update with a linear one gave 32.95. In this comparison, the choice of tokens mattered more than the update rule. [Paper](https://arxiv.org/abs/2607.26760) · [Full text](https://arxiv.org/html/2607.26760v2), §§3.2–3.3, §6.3 and Table 7. [Code](https://github.com/MemTensor/Metis)
+
 <a name="evolving-context-parameterization"></a>
 
 ### Towards Evolving Context Parameterization for Large Language Models
@@ -233,6 +247,18 @@ Cache2LoRA caches a document once and generates a question-specific LoRA from ev
 - **Runtime** — The document KV cache is reused across questions. Each new question runs the suffix and generates its own answer adapter.
 
 The main 17-task comparison on Qwen3-4B reports macro F1 of 0.663 against 0.671 for full-context prompting. Cache2LoRA reaches 5.9 times the full-context decoding throughput at 32K document tokens, 256 output tokens, and batch size 16. End-to-end timing also includes cache access and adapter construction. [Paper](https://arxiv.org/abs/2610.24107) · [Full text](https://arxiv.org/html/2610.24107), Table 1 and Figure 9.
+
+<a name="memt-1-0"></a>
+
+### MemT-1.0: Towards Memory-Native Evolution
+
+MemT-1.0 revises memory one token at a time within each completed turn. This lets a later token revise an association written earlier in the same turn.
+
+- **Context source** — The writer processes the hidden states of the input and the model's response in sequence. [Metis](#metis) first selects a subset of token positions.
+- **Carrier** — Each memory layer holds a set of matrices, one per memory channel. Mixture-of-Storage can expand the layer into multiple experts. All experts receive the writes, and a router combines their readouts.
+- **Runtime** — A completed turn triggers a write. A stabilized Gated DeltaNet-2 rule updates the matrices token by token without gradients. Memory attention reads the resulting state on subsequent turns.
+
+Across 11 memory benchmarks, MemT-1.0-Nano averaged 46.97 with token-level writes and 40.98 with one aggregate update per turn. Switching to Gated DeltaNet while retaining token-level writes gave 46.72. The main Nano, Flash, and Pro evaluations used one expert per memory layer. The report evaluates capacity expansion separately. [Paper](https://arxiv.org/abs/2610.26825) · [Full text](https://arxiv.org/html/2610.26825v6), §§2.2–2.3, §6.4.1 and Tables 5 and 7. [Code](https://github.com/MemTensor/MemT-1.0)
 
 <a name="clik"></a>
 

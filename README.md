@@ -4,7 +4,7 @@
 
 <div align="center">
 
-![Memory](https://img.shields.io/badge/Memory-23-6E62A8?style=for-the-badge)
+![Memory](https://img.shields.io/badge/Memory-25-6E62A8?style=for-the-badge)
 ![Skill & Behavior](https://img.shields.io/badge/Skill%20%26%20Behavior-22-7B61FF?style=for-the-badge)
 ![Domain & Modality](https://img.shields.io/badge/Domain%20%26%20Modality-8-2E9CCA?style=for-the-badge)
 ![Executable Specialists](https://img.shields.io/badge/Executable%20Specialists-7-E08A3C?style=for-the-badge)
@@ -49,6 +49,7 @@ Documents, interaction histories, live data, or latent states are turned into po
 | 🌟 Doc-to-Atom: Learning to Compile and Compose Memory Atoms | Document passages decomposed into typed, evidence-bearing atoms | micro-LoRA with optional micro-KV | Compile document atoms once. Retrieve and compose the relevant atoms for each query | [Paper](https://arxiv.org/abs/2606.12400) |
 | User as Engram: Internalizing Per-User Memory as Local Parametric Edits | Per-user facts represented as trigger–answer associations | Hash-addressed Engram table edits | Write local rows with a closed-form or gradient-based update. Read them by hashed trigger at inference | [Paper](https://arxiv.org/abs/2606.19172) |
 | <a name="paper-agent-experience"></a>Sample-Efficient Learning from Agent Experience | Recorded agent trials used by a teacher to generate decisions at past branch points | Distilled student policy weights | Distill the teacher's decisions offline. A continual variant repeats experience collection and training | [Paper](https://arxiv.org/abs/2607.21051) |
+| Metis: Memory Foundation Model | Interaction histories encoded as selected hidden states | Persistent local memory matrices with memory attention | Select informative tokens after each interaction and update memory through a gradient-free forward pass | [Paper](https://arxiv.org/abs/2607.26760) · [Code](https://github.com/MemTensor/Metis) |
 | Towards Evolving Context Parameterization for Large Language Models | Documents and successive factual corrections | Separate global and local-evidence LoRAs | Refresh the global LoRA after corrections. Select and compile local evidence per query, then fuse the predictions | [Paper](https://arxiv.org/abs/2609.14168) |
 | Infinite-Parameter LLMs: Generating and Adapting Weights from Live Data | Document passages seed candidate codes. Subsequent turns supply routing evidence | Posterior over candidate codes and SHINE-style FFN LoRA | Compile evidence codes once. Update the posterior across turns and apply the selected low-rank weights | [Paper](https://arxiv.org/abs/2609.18842) |
 | RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents | Ordered sessions of user dialogue, task interactions, and agent tool use | Persistent latent memory and backbone-specific LoRA | Consolidate the latent memory after each session and decode it to LoRA for the target backbone | [Paper](https://arxiv.org/abs/2609.23466) |
@@ -57,6 +58,7 @@ Documents, interaction histories, live data, or latent states are turned into po
 | DPPM: Dual-Path Parametric Memory for Personalized Language Models | User interaction history with preferences and later corrections | Pooled evidence and recurrent associative state decoded to LoRA | Pool evidence and run ordered delta updates over the history, then decode the fused state to LoRA | [Paper](https://arxiv.org/abs/2610.11776) |
 | Encoding Context into LLM Weights: What Makes It Context? | Document or text blocks, including facts or unanswered questions, associated with an identifier | Direct updates to the final FFN's original weights | Optimize the selected weights on each context chunk. Invoke the encoded context by ID and reset the weights after use | [Paper](https://arxiv.org/abs/2610.17686) |
 | 🌟 Cache2LoRA: Understanding and Improving Context Internalization | Source document represented by its KV cache, plus the current question | LoRA | Reuse the document KV cache and generate a LoRA per question. A hybrid variant also reads selected document KV | [Paper](https://arxiv.org/abs/2610.24107) |
+| MemT-1.0: Towards Memory-Native Evolution | Completed interaction turns containing user inputs and model responses | Multi-channel recurrent memory matrices with optional storage experts | Update memory token by token after each turn and read it through memory attention during subsequent inference | [Paper](https://arxiv.org/abs/2610.26825) · [Code](https://github.com/MemTensor/MemT-1.0) |
 | Encode Once, Answer Many: Internalizing Context via Parametric Flow | Document passages encoded as cross-layer hidden states | FFN LoRA | Generate the adapter once per document and reuse it across questions | [Paper](https://arxiv.org/abs/2610.38356) |
 | Recursive State-Augmented Language Models: Persistent Latent-State Adaptation of Pretrained Language Models | Sequential observations, including completed question–answer turns | Persistent latent state with a gated LoRA readout | Update state after each observation and use it to condition later predictions. Other readout interfaces are also evaluated | [Paper](https://arxiv.org/abs/2611.16375) |
 | Instant Weight-Space Consolidation for Long-Term Memory in LLMs | Past conversation sessions encoded from backbone activations | Recurrent latent workspace and FFN LoRA | Consolidate each session in a forward pass. Reuse the cached LoRA and retrieve verbatim evidence per query | [Paper](https://arxiv.org/abs/2611.20759) |
@@ -127,7 +129,7 @@ Rules, programs, games, or fuzzy functions are compiled into compact networks, p
 
 ## Detailed documents
 
-- [Paper reading notes](docs/reading-notes/README.md) explain the mechanisms and experimental evidence for 60 papers and suggest which methods to read together.
+- [Paper reading notes](docs/reading-notes/README.md) explain the mechanisms and experimental evidence for 62 papers and suggest which methods to read together.
 - [Taxonomy guide](docs/taxonomy.md) explains how papers are assigned to the four families and how to read **Context source**, **Carrier**, and **Runtime**.
 - [Comparison matrix](docs/comparison.md) puts all four families in one table and includes each paper's research role.
 - [Paper registry](data/papers.yaml) provides structured metadata, full-text links, and the submission dates used for ordering.
