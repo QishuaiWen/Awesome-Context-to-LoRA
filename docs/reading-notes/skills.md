@@ -11,6 +11,7 @@ These papers turn task descriptions, skills, policies, examples, or feedback int
 - [LoRA-Gen: Specializing Large Language Model via Online LoRA Generation](#lora-gen)
 - [Zhyper: Factorized Hypernetworks for Conditioned LLM Fine-Tuning](#zhyper)
 - [Learn-To-Learn on Arbitrary Textual Conditioning: A Hypernetwork-Driven Meta-Gated LLM](#learn-to-learn)
+- [FAAST: Forward-Only Associative Learning via Closed-Form Fast Weights for Test-Time Supervised Adaptation](#faast)
 - [Good Agentic Friends Do Not Just Give Verbal Advice: They Can Update Your Weights](#agentic-weight-updates)
 - [Prompt2Fingerprint: Plug-and-Play LLM Fingerprinting via Text-to-Weight Generation](#prompt2fingerprint)
 - [LatentSkill: From In-Context Textual Skills to In-Weight Latent Skills for LLM Agents](#latentskill)
@@ -87,6 +88,18 @@ MeGan makes a single language model responsive to natural-language conditions by
 - **Runtime** — The model generates a gate for the active condition and can reuse it while the condition remains fixed.
 
 The paper evaluates low-resource and unseen conditions across several task families, including held-out personas and styles described in Table 3. The generator depends on a backbone equipped with the meta-gating interface. [Paper](https://proceedings.mlr.press/v306/ji26i.html) · [Full text](https://arxiv.org/html/2605.01973), §6.5.
+
+<a name="faast"></a>
+
+### FAAST: Forward-Only Associative Learning via Closed-Form Fast Weights for Test-Time Supervised Adaptation
+
+FAAST compiles support examples into a fixed-size matrix so later queries can use the task information without replaying the examples.
+
+- **Context source** — A classifier pairs inputs with labels. For language models, hidden states at consecutive token positions form key–value pairs at each adapted layer.
+- **Carrier** — Each layer stores associations in a fast-weight matrix. A residual readout, trained once across tasks, maps its output back into the language model.
+- **Runtime** — A closed-form solve computes the fast weights from the support set. The backbone and readout stay fixed during adaptation. Later queries reuse the matrices without test-time backpropagation.
+
+In the one-shot SST-2 experiment with GPT-2 XL, FAAST reached 78.5% accuracy and in-context learning reached 59.6%. The zero-shot model scored 74.3%, so the improvement over the unadapted model was 4.2 percentage points. [Paper](https://arxiv.org/abs/2605.04651) · [Full text](https://arxiv.org/html/2605.04651), §§4.1–4.2, §5.2 and Table 3. [Code](https://github.com/baoguangsheng/faast)
 
 <a name="agentic-weight-updates"></a>
 

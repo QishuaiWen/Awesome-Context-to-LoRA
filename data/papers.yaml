@@ -570,6 +570,63 @@ entries:
   code: null
   status: preprint
   notes: Historical or adjacent reference retained from the previous registry.
+- id: hebbian-update
+  short_name: "Hebbian Update"
+  arxiv_id: "2612.23547"
+  arxiv_v1_date: "2026-12-15"
+  arxiv_v1_url: "https://arxiv.org/abs/2612.23547v1"
+  title: 'How Far Can Associative Learning Take a Pretrained Language Model?'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: associative weight editing
+  context_source:
+  - text-evidence
+  - demonstrations
+  - rules/specification
+  - document
+  context_source_detail: Synthetic facts, worked examples with optional rule definitions, and story text
+  carrier:
+  - fast-weights
+  carrier_detail: Direct associative updates to selected MLP down-projection weights
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Write from local activations and targets without backpropagation, then reuse the weights for recall or rule application
+  role: method
+  paper: https://arxiv.org/abs/2612.23547
+  paper_pdf: https://arxiv.org/pdf/2612.23547
+  code: null
+  status: preprint
+  notes: The Hebbian update edits existing MLP weights directly. The rank of the summed writes can grow with the number of examples.
+- id: memdelta
+  short_name: "MemDelta"
+  arxiv_id: "2612.32931"
+  arxiv_v1_date: "2026-12-20"
+  arxiv_v1_url: "https://arxiv.org/abs/2612.32931v1"
+  title: 'MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: memory
+  subcategory: recurrent parametric memory
+  context_source:
+  - profile/history
+  context_source_detail: Ordered dialogue sessions containing user preferences and unrelated turns
+  carrier:
+  - latent-state
+  - LoRA
+  carrier_detail: Fixed-size recurrent state decoded into LoRA
+  runtime:
+  - recurrent
+  - one-shot-reusable
+  runtime_detail: Update the state after each session with selective delta-rule writes, then reuse the decoded LoRA across queries
+  role: memory-system
+  paper: https://arxiv.org/abs/2612.32931
+  paper_pdf: https://arxiv.org/pdf/2612.32931
+  code: null
+  status: preprint
+  notes: The recurrent state persists between sessions. The decoder produces one adapter per consolidated history before the evaluation queries arrive.
 - id: icm-lora
   short_name: "ICM-LoRA"
   arxiv_id: "2501.17635"
@@ -703,6 +760,33 @@ entries:
   code: https://github.com/AaronJi/MeGan
   status: peer-reviewed
   notes: Classified from the supplied corpus.
+- id: faast
+  short_name: "FAAST"
+  arxiv_id: "2605.04651"
+  arxiv_v1_date: "2026-05-06"
+  arxiv_v1_url: "https://arxiv.org/abs/2605.04651v1"
+  title: 'FAAST: Forward-Only Associative Learning via Closed-Form Fast Weights for Test-Time Supervised Adaptation'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: skill-behavior
+  subcategory: supervised fast-weight adaptation
+  context_source:
+  - demonstrations
+  - text-evidence
+  context_source_detail: Labeled support examples or token sequences encoded as key–value pairs
+  carrier:
+  - fast-weights
+  carrier_detail: Fixed-size associative fast-weight matrices with a residual readout for language models
+  runtime:
+  - one-shot-reusable
+  runtime_detail: Compute fast weights in closed form at test time and reuse them across queries
+  role: method
+  paper: https://arxiv.org/abs/2605.04651
+  paper_pdf: https://arxiv.org/pdf/2605.04651
+  code: https://github.com/baoguangsheng/faast
+  status: preprint
+  notes: The language model uses a task-independent readout trained in advance. Only the fast weights change during downstream adaptation.
 - id: agentic-weight-updates
   short_name: "TFlow"
   arxiv_id: "2605.13839"

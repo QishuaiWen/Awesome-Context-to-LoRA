@@ -4,8 +4,8 @@
 
 <div align="center">
 
-![Memory](https://img.shields.io/badge/Memory-21-6E62A8?style=for-the-badge)
-![Skill & Behavior](https://img.shields.io/badge/Skill%20%26%20Behavior-21-7B61FF?style=for-the-badge)
+![Memory](https://img.shields.io/badge/Memory-23-6E62A8?style=for-the-badge)
+![Skill & Behavior](https://img.shields.io/badge/Skill%20%26%20Behavior-22-7B61FF?style=for-the-badge)
 ![Domain & Modality](https://img.shields.io/badge/Domain%20%26%20Modality-8-2E9CCA?style=for-the-badge)
 ![Executable Specialists](https://img.shields.io/badge/Executable%20Specialists-7-E08A3C?style=for-the-badge)
 
@@ -61,6 +61,8 @@ Documents, interaction histories, live data, or latent states are turned into po
 | Recursive State-Augmented Language Models: Persistent Latent-State Adaptation of Pretrained Language Models | Sequential observations, including completed question–answer turns | Persistent latent state with a gated LoRA readout | Update state after each observation and use it to condition later predictions. Other readout interfaces are also evaluated | [Paper](https://arxiv.org/abs/2611.16375) |
 | Instant Weight-Space Consolidation for Long-Term Memory in LLMs | Past conversation sessions encoded from backbone activations | Recurrent latent workspace and FFN LoRA | Consolidate each session in a forward pass. Reuse the cached LoRA and retrieve verbatim evidence per query | [Paper](https://arxiv.org/abs/2611.20759) |
 | Latent Merger: Latent-Space Composition of Hypernetwork-Generated LoRAs | A given set of source documents | LoRA | Merge document embeddings and decode a single fixed-rank LoRA for the document set | [Paper](https://arxiv.org/abs/2611.33048) |
+| How Far Can Associative Learning Take a Pretrained Language Model? | Synthetic facts, worked examples with optional rule definitions, and story text | Direct associative updates to selected MLP down-projection weights | Write from local activations and targets without backpropagation, then reuse the weights for recall or rule application | [Paper](https://arxiv.org/abs/2612.23547) |
+| MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates | Ordered dialogue sessions containing user preferences and unrelated turns | Fixed-size recurrent state decoded into LoRA | Update the state after each session with selective delta-rule writes, then reuse the decoded LoRA across queries | [Paper](https://arxiv.org/abs/2612.32931) |
 
 ### Task, Skill & Behavior Conditioning
 
@@ -73,6 +75,7 @@ Instructions, policies, skills, trajectories, reasoning prompts, or style exampl
 | LoRA-Gen: Specializing Large Language Model via Online LoRA Generation | Task-specific system prompts with descriptions, few-shot examples, role instructions, or conversation formats | LoRA | Assemble a task LoRA from routed experts in the cloud, then merge it into the edge model for reuse | [Paper](https://proceedings.mlr.press/v267/xiao25e.html) |
 | Zhyper: Factorized Hypernetworks for Conditioned LLM Fine-Tuning | Descriptions of target tasks or cultural norms and values | LoRA with shared factors and context-dependent modulation | Generate the modulation coefficients once per condition and reuse the resulting update | [Paper](https://arxiv.org/abs/2510.19733) |
 | Learn-To-Learn on Arbitrary Textual Conditioning: A Hypernetwork-Driven Meta-Gated LLM | Text describing a task, domain, persona, style, sentiment, or emotion | Layerwise β-SwiGLU gates | Predict the gate parameters from the text condition and apply them across inputs with that condition | [Paper](https://proceedings.mlr.press/v306/ji26i.html) · [Code](https://github.com/AaronJi/MeGan) |
+| FAAST: Forward-Only Associative Learning via Closed-Form Fast Weights for Test-Time Supervised Adaptation | Labeled support examples or token sequences encoded as key–value pairs | Fixed-size associative fast-weight matrices with a residual readout for language models | Compute fast weights in closed form at test time and reuse them across queries | [Paper](https://arxiv.org/abs/2605.04651) · [Code](https://github.com/baoguangsheng/faast) |
 | Good Agentic Friends Do Not Just Give Verbal Advice: They Can Update Your Weights | Current question and sender role prompts, encoded as sender hidden states | LoRA | Generate and fuse sender-specific LoRA updates for the question, then remove the patch after answering | [Paper](https://arxiv.org/abs/2605.13839) |
 | Prompt2Fingerprint: Plug-and-Play LLM Fingerprinting via Text-to-Weight Generation | Text specifying a fingerprint's trigger and target response | LoRA | Generate and attach a reusable LoRA. Probe the resulting model with the trigger to verify the fingerprint | [Paper](https://arxiv.org/abs/2605.18474) |
 | 🌟 LatentSkill: From In-Context Textual Skills to In-Weight Latent Skills for LLM Agents | Natural-language skill documents | LoRA | Compile skill documents into reusable LoRAs. Select or combine skills at inference | [Paper](https://arxiv.org/abs/2606.06087) · [Code](https://github.com/yuaofan0-oss/LatentSkill) |
@@ -124,7 +127,7 @@ Rules, programs, games, or fuzzy functions are compiled into compact networks, p
 
 ## Detailed documents
 
-- [Paper reading notes](docs/reading-notes/README.md) explain the mechanisms and experimental evidence for 57 papers and suggest which methods to read together.
+- [Paper reading notes](docs/reading-notes/README.md) explain the mechanisms and experimental evidence for 60 papers and suggest which methods to read together.
 - [Taxonomy guide](docs/taxonomy.md) explains how papers are assigned to the four families and how to read **Context source**, **Carrier**, and **Runtime**.
 - [Comparison matrix](docs/comparison.md) puts all four families in one table and includes each paper's research role.
 - [Paper registry](data/papers.yaml) provides structured metadata, full-text links, and the submission dates used for ordering.

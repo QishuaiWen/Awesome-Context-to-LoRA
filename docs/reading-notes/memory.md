@@ -27,6 +27,8 @@ These papers encode, retrieve, and revise memory. Compare what stays resident be
 - [Recursive State-Augmented Language Models: Persistent Latent-State Adaptation of Pretrained Language Models](#recursive-state-augmented-lm)
 - [Instant Weight-Space Consolidation for Long-Term Memory in LLMs](#weight-space-consolidation)
 - [Latent Merger: Latent-Space Composition of Hypernetwork-Generated LoRAs](#latent-merger)
+- [How Far Can Associative Learning Take a Pretrained Language Model?](#hebbian-update)
+- [MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates](#memdelta)
 
 <a name="generative-adapter"></a>
 
@@ -281,3 +283,27 @@ Latent Merger combines documents inside a pretrained hypernetwork and decodes th
 In multi-document QA, latent fusion outperforms the tested weight-space and factor-space merging baselines for both compilers while preserving one fixed-rank adapter. Deployment requires access to the compiler's intermediate states and output head. [Paper](https://arxiv.org/abs/2611.33048) · [Full text](https://arxiv.org/html/2611.33048), §4.3.
 
 **Further reading on knowledge retention.** Jinyu Tian's *Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging* audits equal-weight averages of full fine-tuned checkpoints. In the Llama-3-8B pair, the merged model retained 97.2% of items both parents answered correctly, 51.4% of those only Instruct answered correctly, and 66.9% of those only MAmmoTH2 answered correctly. The result motivates measuring retention of facts unique to each source document when evaluating LoRA composition. [Paper, Table 3](https://arxiv.org/html/2612.30467v1#S5.T3)
+
+<a name="hebbian-update"></a>
+
+### How Far Can Associative Learning Take a Pretrained Language Model?
+
+The Hebbian Update tests whether a language model can apply a new rule to unseen inputs after writing examples directly into its MLP weights.
+
+- **Context source** — The model reads invented facts, worked examples of new operators, or stories. In the rule-guided setting, it reads each example with and without the definition and uses the difference in block outputs as a teaching signal.
+- **Carrier** — Local activations supply the keys for additive edits to existing MLP down projections. The update can grow in rank as more associations are written.
+- **Runtime** — The writer sums outer products for facts and uses a regularized solve for rule practice and stories. The edits require no backpropagation. Test prompts omit the rule.
+
+Across nine rule–symbol pairs and 2,304 held-out expressions, Qwen2.5-1.5B-Instruct scored 3.0% frozen, 66.5% after examples-only writes, and 81.0% after rule-guided writes. The authors reset the model for each pair. In the separate fact test, they reset it every 32 facts. Recall reached 504/512 with the original wording and fell to 41.0% and 49.6% on two rewordings. [Paper](https://arxiv.org/abs/2612.23547) · [Full text](https://arxiv.org/html/2612.23547), §§2–3.3 and Table 1.
+
+<a name="memdelta"></a>
+
+### MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates
+
+MemDelta separates which parts of an agent's memory to revise from how much of each proposed change to accept.
+
+- **Context source** — A frozen compiler encodes each dialogue session in order. New sessions can introduce a preference, revise an earlier one, or contain unrelated conversation.
+- **Carrier** — A recurrent state stores the history. For Qwen3-8B, the packed state takes 352 KiB and the decoded LoRA takes 36 MiB. New writes resume from the state.
+- **Runtime** — The writer subtracts projections along two learned directions per slot and merges the new content. A separate gate scales each slot's update. The main evaluation decodes one adapter per history before any queries and keeps answers out of memory.
+
+Across PERMA, PersonaMem-v2, and PrefEval, MemDelta averaged 70.63% macro accuracy over three seeds. The authors' [RPMem](#rpmem) reproduction scored 64.39% with the same frozen compiler, decoder, and Qwen3-8B reader. The ablations attribute most of the gain to directional revision. The gate helped when the mix of distractors changed. [Paper](https://arxiv.org/abs/2612.32931) · [Full text](https://arxiv.org/html/2612.32931), §§2–3.3 and Table 1.
