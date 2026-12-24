@@ -279,3 +279,5 @@ Latent Merger combines documents inside a pretrained hypernetwork and decodes th
 - **Runtime** — Documents can be encoded separately. A selected set is merged when needed, then the resulting adapter can be reused.
 
 In multi-document QA, latent fusion outperforms the tested weight-space and factor-space merging baselines for both compilers while preserving one fixed-rank adapter. Deployment requires access to the compiler's intermediate states and output head. [Paper](https://arxiv.org/abs/2611.33048) · [Full text](https://arxiv.org/html/2611.33048), §4.3.
+
+**Further reading on knowledge retention.** Jinyu Tian's *Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging* audits equal-weight averages of full fine-tuned checkpoints. In the Llama-3-8B pair, the merged model retained 97.2% of items both parents answered correctly, 51.4% of those only Instruct answered correctly, and 66.9% of those only MAmmoTH2 answered correctly. The result motivates measuring retention of facts unique to each source document when evaluating LoRA composition. [Paper, Table 3](https://arxiv.org/html/2612.30467v1#S5.T3)
