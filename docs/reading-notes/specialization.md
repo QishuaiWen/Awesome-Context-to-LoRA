@@ -61,7 +61,7 @@ Prompt2Effect synthesizes an effect-specific adapter for an image-to-video model
 - **Carrier** — The output is a LoRA for the effect. Training uses SVD to put reference low-rank updates in a common form.
 - **Runtime** — A trained generator emits a new effect adapter in a single forward pass. The generated adapter can also initialize further tuning.
 
-The Wan2.1-I2V experiments compare effect consistency and video quality with conventionally trained LoRA. The training-free deployment claim concerns creating a new adapter with the pretrained generator. Video denoising and initial generator training have their own costs. [Paper](https://doi.org/10.1007/978-3-032-37383-0_28) · [Full text](https://arxiv.org/html/2606.13971), Table 3.
+The Wan2.1-I2V experiments compare effect consistency and video quality with conventionally trained LoRA. The training-free deployment claim concerns creating a new adapter with the pretrained generator. Video denoising and initial generator training have their own costs. [Paper](https://arxiv.org/abs/2606.13971) · [Full text](https://arxiv.org/html/2606.13971), Table 3.
 
 <a name="personalization-hypernetwork"></a>
 

@@ -1352,7 +1352,7 @@ entries:
   arxiv_v1_url: "https://arxiv.org/abs/2606.13971v1"
   title: 'Prompt2Effect: Training-Free Image-to-Video Model Specialization via LoRA Generation'
   year: 2026
-  venue: peer-reviewed venue
+  venue: ECCV
   scope: adjacent
   primary_category: domain-modality
   subcategory: non-language modality specialization
@@ -1366,7 +1366,8 @@ entries:
   - TTT
   runtime_detail: Generate and reuse one LoRA per effect, with optional test-time gradient refinement
   role: domain-adaptation
-  paper: https://doi.org/10.1007/978-3-032-37383-0_28
+  paper: https://arxiv.org/abs/2606.13971
+  doi: 10.1007/978-3-032-37383-0_28
   paper_pdf: https://arxiv.org/pdf/2606.13971
   code: null
   status: peer-reviewed

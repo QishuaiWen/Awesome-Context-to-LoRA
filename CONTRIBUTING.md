@@ -19,6 +19,8 @@ When adding or revising a [reading note](docs/reading-notes/README.md), summariz
 
 ## Run the checks
 
+After editing a README table, align the columns with `npx prettier@3 --write README.md`. The Awesome linter checks each Markdown table against its widest cells, including links and 🌟 markers.
+
 Run the taxonomy and duplicate-link checks from the repository root with PyYAML installed.
 
 ```bash
