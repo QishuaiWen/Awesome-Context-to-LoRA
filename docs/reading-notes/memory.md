@@ -31,6 +31,7 @@ These papers encode, retrieve, and revise memory. Compare what stays resident be
 - [Latent Merger: Latent-Space Composition of Hypernetwork-Generated LoRAs](#latent-merger)
 - [How Far Can Associative Learning Take a Pretrained Language Model?](#hebbian-update)
 - [Online Context Distillation: Learning from a Single Forward Pass](#online-context-distillation)
+- [Fast Weight External Memory](#fwem)
 - [ParameterWord: A Word-like System for Parametric Documents](#parameterword)
 - [MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates](#memdelta)
 - [What the Weights Say and What the Model Knows](#weights-and-knowledge)
@@ -336,6 +337,18 @@ Online Context Distillation learns the effect of a shared document while a model
 - **Runtime** — Fitting spans multiple requests. During fitting in the timed experiment, the service runs every tenth request again without the document to check the adapter. After the switch, requests use the adapter in place of the shared document.
 
 On a 250-request stream mixing GSM8K questions with unrelated requests, Mistral-7B-Instruct-v0.3 used 24.4% less GPU time than the cached-document baseline on one L40S. This run used rank-256 direct updates in the first 20 layers and switched after request 70. On the 144 arithmetic questions after the switch, accuracy was 46.5% with the adapter and 50.0% with the cached document. [Paper](https://arxiv.org/abs/2612.26372) · [Full text](https://arxiv.org/html/2612.26372), §§3.1–3.2, §4.2 and Table 3. [Code](https://github.com/MidbrainAI/online-context-distillation)
+
+<a name="fwem"></a>
+
+### Fast Weight External Memory
+
+FWEM stores older context in an external MLP and lets the language model decide when to read from it during generation.
+
+- **Context source** — In the streaming experiments, the model keeps the most recent 8,192 tokens. A learned writer processes older text in chunks of 4,096 tokens, using both the chunk and the current memory weights.
+- **Carrier** — Each stream has a 52.4M-parameter memory MLP. The writer adds updates to both weight matrices in a forward pass. The authors use LoRA during the third training stage to teach the language model to answer questions from memory.
+- **Runtime** — Writes require no test-time gradients. At each decoding step, a learned gate can send the current hidden state to the memory MLP. The reader projects its output into a memory token that becomes the model’s next input.
+
+When the authors removed the entire 60K-token LongHealth document from the prompt after writing it to memory, Qwen3.5-4B with FWEM scored 45.2% accuracy. The same backbone scored 39.0% without the document and 78.8% with the full text in context. On QuALITY, FWEM scored 39.9%, slightly below the 40.9% no-document baseline. [Paper](https://arxiv.org/abs/2612.27029) · [Full text](https://arxiv.org/html/2612.27029v1), §§2–3 and Table 4. [Code](https://github.com/sdkyuanpanda/FWEM)
 
 <a name="parameterword"></a>
 

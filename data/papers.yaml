@@ -683,6 +683,34 @@ entries:
   code: https://github.com/MidbrainAI/online-context-distillation
   status: preprint
   notes: Each serving pass provides a local training signal. The adapter accumulates evidence across requests, with extra document-free passes on selected requests.
+- id: fwem
+  short_name: "FWEM"
+  arxiv_id: "2612.27029"
+  arxiv_v1_date: "2026-12-16"
+  arxiv_v1_url: "https://arxiv.org/abs/2612.27029v1"
+  title: 'Fast Weight External Memory'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: memory
+  subcategory: external fast-weight memory
+  context_source:
+  - document
+  - profile/history
+  context_source_detail: Evicted context chunks from a streaming language model
+  carrier:
+  - fast-weights
+  carrier_detail: Fast weights of a fixed-size external memory MLP
+  runtime:
+  - recurrent
+  - online-update
+  runtime_detail: Incrementally write evicted context without gradients and retrieve memory tokens through a learned gate
+  role: memory-system
+  paper: https://arxiv.org/abs/2612.27029
+  paper_pdf: https://arxiv.org/pdf/2612.27029
+  code: https://github.com/sdkyuanpanda/FWEM
+  status: preprint
+  notes: Stage 3 uses LoRA to train the language model for question answering. At inference, the writer updates the external MLP weights for each stream.
 - id: parameterword
   short_name: "ParameterWord"
   arxiv_id: "2612.32195"
