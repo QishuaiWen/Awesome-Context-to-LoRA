@@ -30,7 +30,10 @@ These papers encode, retrieve, and revise memory. Compare what stays resident be
 - [Instant Weight-Space Consolidation for Long-Term Memory in LLMs](#weight-space-consolidation)
 - [Latent Merger: Latent-Space Composition of Hypernetwork-Generated LoRAs](#latent-merger)
 - [How Far Can Associative Learning Take a Pretrained Language Model?](#hebbian-update)
+- [Online Context Distillation: Learning from a Single Forward Pass](#online-context-distillation)
+- [ParameterWord: A Word-like System for Parametric Documents](#parameterword)
 - [MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates](#memdelta)
+- [What the Weights Say and What the Model Knows](#weights-and-knowledge)
 
 <a name="generative-adapter"></a>
 
@@ -322,6 +325,30 @@ The Hebbian Update tests whether a language model can apply a new rule to unseen
 
 Across nine rule–symbol pairs and 2,304 held-out expressions, Qwen2.5-1.5B-Instruct scored 3.0% frozen, 66.5% after examples-only writes, and 81.0% after rule-guided writes. The authors reset the model for each pair. In the separate fact test, they reset it every 32 facts. Recall reached 504/512 with the original wording and fell to 41.0% and 49.6% on two rewordings. [Paper](https://arxiv.org/abs/2612.23547) · [Full text](https://arxiv.org/html/2612.23547), §§2–3.3 and Table 1.
 
+<a name="online-context-distillation"></a>
+
+### Online Context Distillation: Learning from a Single Forward Pass
+
+Online Context Distillation learns the effect of a shared document while a model answers requests that use it.
+
+- **Context source** — For each query token, masking the document in the recorded attention weights estimates how that layer would respond without the document. The difference from the observed output supplies a training target.
+- **Carrier** — An adapter predicts the correction to each selected attention output. The ridge variant accumulates regression statistics. The direct variant updates one low-rank factor per request after warm-up.
+- **Runtime** — Fitting spans multiple requests. During fitting in the timed experiment, the service runs every tenth request again without the document to check the adapter. After the switch, requests use the adapter in place of the shared document.
+
+On a 250-request stream mixing GSM8K questions with unrelated requests, Mistral-7B-Instruct-v0.3 used 24.4% less GPU time than the cached-document baseline on one L40S. This run used rank-256 direct updates in the first 20 layers and switched after request 70. On the 144 arithmetic questions after the switch, accuracy was 46.5% with the adapter and 50.0% with the cached document. [Paper](https://arxiv.org/abs/2612.26372) · [Full text](https://arxiv.org/html/2612.26372), §§3.1–3.2, §4.2 and Table 3. [Code](https://github.com/MidbrainAI/online-context-distillation)
+
+<a name="parameterword"></a>
+
+### ParameterWord: A Word-like System for Parametric Documents
+
+ParameterWord lets an editor revise a fact in a compiled document and roll back that change without rebuilding the entire document.
+
+- **Context source** — Each text block keeps a link to its source. An edit identifies the block that owns a fact and can supply a question paired with the replacement answer.
+- **Carrier** — The compiler stores versioned LoRA updates or key–value prefixes. One variant initializes the updates with a frozen [Doc-to-LoRA](#doc-to-lora) generator and optionally refines only the final layer’s LoRA factors.
+- **Runtime** — The reader selects blocks for each query and can fall back to the source. An edit creates a new version of the affected block, keeping the previous version available for rollback.
+
+Across 380 edits to 75 documents with frozen Qwen3.5-4B, ParameterWord with direct Doc-to-LoRA generation scored 0% exact match on the target writes. Supervised refinement raised that score to 100%, but 9.74% of edits still caused at least one control answer to regress. The authors used the same target questions for supervision and evaluation, so this score leaves generalization to new questions open. [Paper](https://arxiv.org/abs/2612.32195) · [Full text](https://arxiv.org/html/2612.32195), §§4.2–4.4, §5.1 and Table 1. [Code](https://github.com/FengxianJi/ParameterWord)
+
 <a name="memdelta"></a>
 
 ### MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates
@@ -333,3 +360,15 @@ MemDelta separates which parts of an agent's memory to revise from how much of e
 - **Runtime** — The writer subtracts projections along two learned directions per slot and merges the new content. A separate gate scales each slot's update. The main evaluation decodes one adapter per history before any queries and keeps answers out of memory.
 
 Across PERMA, PersonaMem-v2, and PrefEval, MemDelta averaged 70.63% macro accuracy over three seeds. The authors' [RPMem](#rpmem) reproduction scored 64.39% with the same frozen compiler, decoder, and Qwen3-8B reader. The ablations attribute most of the gain to directional revision. The gate helped when the mix of distractors changed. [Paper](https://arxiv.org/abs/2612.32931) · [Full text](https://arxiv.org/html/2612.32931), §§2–3.3 and Table 1.
+
+<a name="weights-and-knowledge"></a>
+
+### What the Weights Say and What the Model Knows
+
+Does a document adapter change more when the wording changes or when a fact changes? The answer depends on whether the comparison uses weights or predictions.
+
+- **Context source** — The authors construct 192 reference documents about fictional people and companies. For each reference, they compare a paraphrase that preserves the facts with an edit that changes one fact while keeping the wording fixed.
+- **Carrier** — [Doc-to-LoRA](#doc-to-lora) generates both low-rank factors. A second hypernetwork generates a 32 × 32 matrix per layer between shared factors. Both adapt the same frozen Gemma-2-2B-IT model.
+- **Runtime** — Each document variant produces one adapter. The authors compare the effective weight updates by cosine similarity and the answer distributions by Jensen–Shannon divergence, holding the four questions fixed.
+
+With the released Doc-to-LoRA checkpoint, the paraphrase ranked closer to the reference than the factual edit for 0% of references by weight similarity and 100% by answer distribution. Each question had 12 candidate answers. The probe leaves open how well weight similarity predicts changes in free-form answers. [Paper](https://arxiv.org/abs/2612.35664) · [Full text](https://arxiv.org/html/2612.35664), §§2–4 and Figure 1.

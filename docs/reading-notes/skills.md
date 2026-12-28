@@ -25,6 +25,8 @@ These papers turn task descriptions, skills, policies, examples, or feedback int
 - [DIAL: Steerable Language Models with Distilled Instruction-Adherence Levels](#dial)
 - [SKILL2STEER: One-Pass Hypernetwork for Mapping Natural-Language Skills to Low-Rank Post-Block Activation Shifts](#skill2steer)
 - [vSFT: Learning to Verbally Tune Agents at Test Time](#vsft)
+- [PICLAlign: Safety Alignment for Parametric In-Context Learning](#piclalign)
+- [LoRA Parameter Generation: What Works and What Comes Next](#lora-parameter-generation)
 - [HyperLoRA: Efficient Cross-task Generalization via Constrained Low-Rank Adapters Generation](#hyperlora)
 - [LoRAGen: Structure-Aware Weight Space Learning for LoRA Generation](#loragen-structure-aware)
 - [PrimeTTT: Priming Test-Time Training for LLMs via Meta-Learned Initialization](#primettt)
@@ -256,6 +258,30 @@ vSFT turns a supervisor's verbal feedback after failed attempts into weight upda
 - **Runtime** — After a failure, the supervisor diagnoses it and the hypernetwork replaces the current LoRA. The agent retries with the frozen backbone and the newly generated update.
 
 Tables 2 and 4 compare vSFT with Reflexion and gradient-based approaches on ALFWorld and WebShop. The feedback-to-weight step is a forward computation. Total adaptation time also includes failed rollouts and supervisor inference. [Paper](https://arxiv.org/abs/2611.34440) · [Full text](https://arxiv.org/html/2611.34440), §4 and Tables 2 and 4.
+
+<a name="piclalign"></a>
+
+### PICLAlign: Safety Alignment for Parametric In-Context Learning
+
+PICLAlign studies how to preserve a model’s refusal behavior when a new document changes its weights.
+
+- **Context source** — During alignment, the model receives adapters generated from sampled documents. Refusal examples train the safety behavior, while question–answer examples help preserve the model’s ability to use the document.
+- **Carrier** — PICLAlign-L learns one reusable safety LoRA. PICLAlign-H fine-tunes the hypernetwork that produces document LoRAs.
+- **Runtime** — For each new document, the L variant combines its adapter with the safety LoRA. The H variant generates an aligned adapter in one step.
+
+On D2L-Gemma2-2B-IT, PICLAlign-L reduced mean attack success from 35.7% to 0.0% across six conditions pairing WildGuardTest, DirectHarm or DAN prompts with SQuAD or ICA documents. The mean utility score across SQuAD, ROPES, HotpotQA-L and 2Wiki-L went from 53.1 to 52.8. [Paper](https://arxiv.org/abs/2612.31772) · [Full text](https://arxiv.org/html/2612.31772), §3.2, §4.1 and Table 3.
+
+<a name="lora-parameter-generation"></a>
+
+### LoRA Parameter Generation: What Works and What Comes Next
+
+The authors test whether a generator uses the supplied task description by changing the description while keeping the evaluation examples fixed.
+
+- **Context source** — Text-to-LoRA and LoRAGen read task descriptions. DnD reads examples from the task. A separate set of experiments gives source documents to [SHINE](memory.md#shine) and [Generative Adapter](memory.md#generative-adapter).
+- **Carrier** — The study compares generated LoRAs and low-rank updates. One baseline averages 220 adapters fine-tuned separately on the training tasks.
+- **Runtime** — The generator produces an adapter for each condition. The Text-to-LoRA test compares the correct description, a description from another task, and random text on the same held-out tasks.
+
+On 36 unseen Super-Natural Instructions tasks with Qwen3-1.7B-Base, [Text-to-LoRA](#text-to-lora) averaged 54.10% exact match with the correct description, 54.45% with another task’s description, and 55.37% with random text. In this experiment, the average score barely changed when the description was wrong. A single accuracy score would have hidden that result. [Paper](https://arxiv.org/abs/2612.32552) · [Full text](https://arxiv.org/html/2612.32552), §3.2, §4, §6.2 and Figure 6.
 
 <a name="hyperlora"></a>
 
