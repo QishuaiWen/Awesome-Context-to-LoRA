@@ -465,6 +465,37 @@ entries:
   code: null
   status: preprint
   notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+- id: cortex
+  short_name: "Cortex"
+  arxiv_id: "2610.20399"
+  arxiv_v1_date: "2026-10-14"
+  arxiv_v1_url: "https://arxiv.org/abs/2610.20399v1"
+  title: 'Cortex: Consolidating Context into Parametric Memory'
+  year: 2026
+  venue: arXiv
+  scope: core
+  primary_category: memory
+  subcategory: parametric memory consolidation
+  context_source:
+  - text-evidence
+  - document
+  - instruction/policy
+  - trajectory/experience
+  context_source_detail: Factual edits, API documentation, behavioral instructions, or agent experience
+  carrier:
+  - LoRA
+  - adapter
+  carrier_detail: LoRA on FFN projections or extra nonlinear FFN channels
+  runtime:
+  - offline-distillation
+  - online-update
+  runtime_detail: Generate likely queries, distill the answers into new parameters, then reuse the model without the source context
+  role: method
+  paper: https://arxiv.org/abs/2610.20399
+  paper_pdf: https://arxiv.org/pdf/2610.20399
+  code: https://github.com/zjunlp/Cortex
+  status: preprint
+  notes: Each write trains new parameters. Synaptic updates merge into existing projections. Structural adapters widen the FFN. Sequential writes freeze earlier adapters and can replay past queries.
 - id: cache2lora
   short_name: "Cache2LoRA"
   arxiv_id: "2610.24107"

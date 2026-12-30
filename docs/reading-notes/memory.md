@@ -23,6 +23,7 @@ These papers encode, retrieve, and revise memory. Compare what stays resident be
 - [Internalizer: Portable Context-to-Parameter Mapping for Very Large Language Models](#internalizer)
 - [DPPM: Dual-Path Parametric Memory for Personalized Language Models](#dppm)
 - [Encoding Context into LLM Weights: What Makes It Context?](#context-into-weights)
+- [Cortex: Consolidating Context into Parametric Memory](#cortex)
 - [Cache2LoRA: Understanding and Improving Context Internalization](#cache2lora)
 - [MemT-1.0: Towards Memory-Native Evolution](#memt-1-0)
 - [Encode Once, Answer Many: Internalizing Context via Parametric Flow](#clik)
@@ -239,6 +240,18 @@ This study tests whether information written into weights can be deliberately re
 - **Runtime** — Encoding precedes inference. Later requests invoke the same encoded item by identifier and can reuse it.
 
 The recall, recognition, and RULER experiments evaluate access to the stored text separately from its use in an answer. The identifier and inference prompt are part of the mechanism, and the gradient work belongs in any estimate of write cost. [Paper](https://arxiv.org/abs/2610.17686) · [Full text](https://arxiv.org/html/2610.17686), §4.
+
+<a name="cortex"></a>
+
+### Cortex: Consolidating Context into Parametric Memory
+
+Can a model still use a new API after the documentation leaves the prompt? Cortex uses this and four other tasks to measure how much of the benefit of context survives in the model’s weights.
+
+- **Context source** — Given a factual edit, API documentation, instructions, or agent experience, the model generates questions that might come up later and answers them with the context in view.
+- **Carrier** — Cortex-Synaptic learns LoRA factors for existing feed-forward projections. Cortex-Structural adds nonlinear channels that can be folded into a wider feed-forward network.
+- **Runtime** — The frozen model reads the source context and serves as the teacher. A student without that context learns to match its output distributions and hidden states. Each successive edit trains a new adapter while keeping previous ones frozen. During training, the model can revisit stored questions and generate fresh answers.
+
+After 50 sequential zsRE edits on Qwen2.5-14B-Instruct, Cortex-Structural recovered 88.9% of the performance gain from the original context when training included query replay. Without replay, it recovered 45.9%. The replay variant retained 99.8% of baseline performance on non-target tasks. The authors averaged three runs and withheld both the source contexts and the replay buffer at evaluation. [Paper](https://arxiv.org/abs/2610.20399) · [Full text](https://arxiv.org/pdf/2610.20399), §§3, 5.2 and B.3.3, Figures 6 and 21. [Code](https://github.com/zjunlp/Cortex)
 
 <a name="cache2lora"></a>
 
