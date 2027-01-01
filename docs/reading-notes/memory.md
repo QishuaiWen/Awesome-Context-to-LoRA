@@ -10,7 +10,7 @@ These papers encode, retrieve, and revise memory. Compare what stays resident be
 - [StreamAdapter: Efficient Test Time Adaptation from Contextual Streams](#streamadapter)
 - [SHINE: A Scalable In-Context Hypernetwork for Mapping Context to LoRA in a Single Pass](#shine)
 - [Doc-to-LoRA: Learning to Instantly Internalize Contexts](#doc-to-lora)
-- [Context Distillation as Latent Memory Management](#context-distillation)
+- [From Context Distillation to Latent Memory Management: Selecting and Activating Distilled Memories](#context-distillation)
 - [Scaling Self-Evolving Agents via Parametric Memory](#self-evolving-agents)
 - [Doc-to-Atom: Learning to Compile and Compose Memory Atoms](#doc-to-atom)
 - [User as Engram: Internalizing Per-User Memory as Local Parametric Edits](#user-as-engram)
@@ -22,7 +22,7 @@ These papers encode, retrieve, and revise memory. Compare what stays resident be
 - [Doc2LoRA Provides Decodable Representations of Scientific Ideas](#doc2lora)
 - [Internalizer: Portable Context-to-Parameter Mapping for Very Large Language Models](#internalizer)
 - [DPPM: Dual-Path Parametric Memory for Personalized Language Models](#dppm)
-- [Encoding Context into LLM Weights: What Makes It Context?](#context-into-weights)
+- [Test-time Context Encoding](#context-into-weights)
 - [Cortex: Consolidating Context into Parametric Memory](#cortex)
 - [Cache2LoRA: Understanding and Improving Context Internalization](#cache2lora)
 - [MemT-1.0: Towards Memory-Native Evolution](#memt-1-0)
@@ -87,7 +87,7 @@ Figure 2 shows that the adapter can retain a synthetic needle beyond the answeri
 
 <a name="context-distillation"></a>
 
-### Context Distillation as Latent Memory Management
+### From Context Distillation to Latent Memory Management: Selecting and Activating Distilled Memories
 
 This work organizes separately distilled contexts as a memory bank with retrieval, routing, and a decision about when to activate a memory.
 
@@ -95,7 +95,7 @@ This work organizes separately distilled contexts as a memory bank with retrieva
 - **Carrier** — The memory bank stores one LoRA per context. The document adapter is the object that the answering model actually loads.
 - **Runtime** — Retrieval narrows the candidates, a router selects an adapter, and Self-Gating decides whether to use it or fall back to the base model.
 
-The NarrativeQA and mixed CommonsenseQA experiments show how retrieved adapters can help document questions while gating protects unrelated questions. Oracle routing and realistic retrieval distinguish failures to pick the right memory from information lost within an adapter. [Paper](https://arxiv.org/abs/2605.28889) · [Full text](https://arxiv.org/html/2605.28889), §4.
+The NarrativeQA and mixed CommonsenseQA experiments show how retrieved adapters can help document questions while gating protects unrelated questions. Oracle routing and realistic retrieval distinguish failures to pick the right memory from information lost within an adapter. [Paper](https://arxiv.org/abs/2605.28889) · [Full text](https://arxiv.org/html/2605.28889v2), §3 and Table 2.
 
 <a name="self-evolving-agents"></a>
 
@@ -139,7 +139,7 @@ The shared reasoning adapter plus local edits delivers 5.6 times the indirect-re
 
 Experience Distillation transfers the benefit of rereading trial-and-error histories into a student policy using recorded interaction alone.
 
-- **Context source** — The teacher reads collected observations, actions, outcomes, and feedback. The student learns to select actions from the current observation.
+- **Context source** — The teacher reads collected observations, actions, outcomes, and feedback. The student predicts the next action from the observations and actions recorded up to that decision. [§3.2, Eq. 2](https://arxiv.org/html/2607.21051#S3.SS2)
 - **Carrier** — The durable artifact is the distilled student-policy update. The trajectories provide supervision for constructing it.
 - **Runtime** — A teacher proposes single-step decisions at branch points in logged trajectories. Offline distillation trains the student on those decisions, without executing the hypothetical teacher branches.
 
@@ -199,9 +199,9 @@ The main PERMA results report 85.52% for Qwen3-8B. Table 2 shows that the learne
 
 The paper studies document LoRAs as decodable coordinates for retrieving, aggregating, and interpolating scientific ideas.
 
-- **Context source** — The source documents are scientific papers from the APS corpus, encoded by an existing Doc-to-LoRA hypernetwork.
+- **Context source** — The Doc-to-LoRA hypernetwork encodes the titles and abstracts of scientific papers.
 - **Carrier** — Each document has a LoRA with a weight-space representation. An invertible transform can reshape the space for retrieval while preserving access to the decoder.
-- **Runtime** — Papers are encoded once. A downstream user can retrieve a representation, pool several representations, or interpolate between two and load the resulting adapter for generation.
+- **Runtime** — Retrieval uses a pooled representation of each paper. Generation decodes the full representation, or a combination of full representations, into LoRA. [§2.2](https://arxiv.org/html/2609.38374#S2.SS2)
 
 Figure 1 traces decoded abstracts across 13 interpolation points and compares their semantic alignment with the endpoint papers. The experiment measures how generated text tracks the blend. Scientific validity would require evaluating the generated ideas separately. [Paper](https://arxiv.org/abs/2609.38374) · [Full text](https://arxiv.org/html/2609.38374), §3 and Figure 1.
 
@@ -231,15 +231,15 @@ Table 1 reports 54.22% on PersonaMem-v2 and 86.79% on PrefEval for Qwen3-4B. The
 
 <a name="context-into-weights"></a>
 
-### Encoding Context into LLM Weights: What Makes It Context?
+### Test-time Context Encoding
 
 This study tests whether information written into weights can be deliberately retrieved and used as context, and proposes addressable context encoding.
 
-- **Context source** — The write step associates a document or temporary context with an identifier. A later prompt names the identifier and specifies how to use the stored material.
-- **Carrier** — The concrete carrier is a temporary weight update fitted by gradient optimization. The paper studies how that update can be addressed.
-- **Runtime** — Encoding precedes inference. Later requests invoke the same encoded item by identifier and can reuse it.
+- **Context source** — Addressable Context Encoding (ACE) assigns each chunk of text a unique identifier. A later prompt refers to the relevant identifiers.
+- **Carrier** — ACE temporarily updates a subset of the model’s existing weights. The main experiments use the final feed-forward layer.
+- **Runtime** — The model optimizes the selected weights for each chunk. Later requests can reuse the encoded context until the original weights are restored.
 
-The recall, recognition, and RULER experiments evaluate access to the stored text separately from its use in an answer. The identifier and inference prompt are part of the mechanism, and the gradient work belongs in any estimate of write cost. [Paper](https://arxiv.org/abs/2610.17686) · [Full text](https://arxiv.org/html/2610.17686), §4.
+The recall, recognition, and RULER experiments evaluate access to the stored text separately from its use in an answer. The identifier and inference prompt are part of the mechanism, and the gradient work belongs in any estimate of write cost. [Paper](https://arxiv.org/abs/2610.17686) · [Full text](https://arxiv.org/html/2610.17686v2), §§4–6 and Appendix C.
 
 <a name="cortex"></a>
 

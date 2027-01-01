@@ -5,6 +5,7 @@ from collections import Counter
 import sys
 import re
 from datetime import date
+from urllib.parse import quote
 import yaml
 
 path = Path("data/papers.yaml")
@@ -41,9 +42,16 @@ for e in entries:
         tags = e.get(field)
         if not isinstance(tags, list) or not tags or any(not isinstance(tag, str) or not tag.strip() for tag in tags):
             errors.append(f'{e.get("id")}: {field} must be a non-empty list of text tags')
-        detail = e.get(f"{field}_detail")
-        if detail is not None and (not isinstance(detail, str) or not detail.strip() or re.search(r"[|\r\n]", detail)):
-            errors.append(f'{e.get("id")}: invalid {field}_detail')
+        for suffix in ("detail", "short"):
+            key = f"{field}_{suffix}"
+            if key in e:
+                value = e[key]
+                if not isinstance(value, str) or not value.strip() or re.search(r"[|\r\n]", value):
+                    errors.append(f'{e.get("id")}: invalid {key}')
+    for key in ("code", "project"):
+        url = e.get(key)
+        if url is not None and (not isinstance(url, str) or not re.fullmatch(r"https://[^\s|]+", url)):
+            errors.append(f'{e.get("id")}: invalid {key} link')
     if not isinstance(e.get("paper"), str) or not e["paper"].startswith("http"): errors.append(f'{e.get("id")}: paper must be an http(s) URL')
     if not isinstance(e.get("paper_pdf"), str) or not e["paper_pdf"].startswith("https://"):
         errors.append(f'{e.get("id")}: missing or invalid full-text paper link')
@@ -71,15 +79,26 @@ if set(taxonomy) != family_names.keys() or len(taxonomy) != len(family_names):
 if errors:
     print("\n".join(errors)); sys.exit(1)
 
+def display_cell(entry, field, *, compact):
+    tags = ", ".join(entry[field])
+    detail = entry.get(f"{field}_detail", tags)
+    if not compact:
+        return detail
+    # Simple carriers such as LoRA already have a short, readable tag.
+    default = tags if field == "carrier" else detail
+    return entry.get(f"{field}_short", default)
+
 def expected_row(entry, family=None):
     title = entry["title"]
     primary = entry["primary_category"]
     secondary = entry.get("secondary_categories", [])
-    details = [entry.get(f"{field}_detail", ", ".join(entry[field])) for field in detail_fields]
+    details = [display_cell(entry, field, compact=family is not None) for field in detail_fields]
     paper_url = entry["paper"].replace("http://", "https://", 1)
     links = f"[Paper]({paper_url})"
     if entry.get("code"):
         links += f' · [Code]({entry["code"]})'
+    if entry.get("project"):
+        links += f' · [Project]({entry["project"]})'
     if family is None:
         names = "<br>".join(family_names[category] for category in [primary, *secondary])
         return [title, names, *details, entry["role"], links]
@@ -141,6 +160,27 @@ if "Corpus%20Mapped" in readme or "badge/Registry-" in readme:
     errors.append("README: internal corpus or registry statistics are displayed as badges")
 if len(ids) != len(set(ids)): errors.append("duplicate IDs found")
 counts = Counter(e.get("primary_category") for e in entries)
+note_files = {
+    "memory": ("memory.md", "Memory"),
+    "skill-behavior": ("skills.md", "Skill & Behavior"),
+    "domain-modality": ("specialization.md", "Domain & Modality"),
+    "executable-specialist": ("specialists.md", "Executable Specialists"),
+}
+notes_dir = Path("docs/reading-notes")
+index = (notes_dir / "README.md").read_text(encoding="utf-8")
+for family, (filename, badge) in note_files.items():
+    count = counts[family]
+    if f"![{badge}](https://img.shields.io/badge/{quote(badge)}-{count}-" not in readme:
+        errors.append(f"README.md: expected {count} primary papers in the {badge} badge")
+    count_pattern = rf"\]\({re.escape(filename)}\)\s*\|\s*{count}\s*\|"
+    if not re.search(count_pattern, index):
+        errors.append(f"Reading notes index: expected {count} papers for {filename}")
+    notes = (notes_dir / filename).read_text(encoding="utf-8")
+    expected = [(e["id"], e["title"]) for e in entries if e["primary_category"] == family]
+    headings = re.findall(r'(?m)^<a name="([^"]+)"></a>\s+### (.+)$', notes)
+    contents = [(key, title) for title, key in re.findall(r"(?m)^- \[(.+)\]\(#([^)]+)\)$", notes)]
+    if headings != expected or contents != expected:
+        errors.append(f"{filename}: reading note headings or contents differ from registry IDs, titles or order")
 if errors:
     print("\n".join(errors)); sys.exit(1)
 placements = Counter(category for e in entries for category in [e["primary_category"], *e.get("secondary_categories", [])])

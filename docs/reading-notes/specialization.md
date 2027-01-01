@@ -45,7 +45,7 @@ Tables 1 and 2 compare evaluation rewards and generation time for Stable Diffusi
 
 Code2LoRA generates repository-specific adapters and extends the approach to repositories that evolve commit by commit.
 
-- **Context source** — The static version reads a repository snapshot. The evolutionary version reads an ordered stream of commit diffs. Ordinary code context can still enter the base model at the task level.
+- **Context source** — Static reads a repository snapshot. Evo uses the first snapshot to initialize its recurrent state, then processes commit diffs in order. [§3.3](https://arxiv.org/html/2606.06492#S3.SS3)
 - **Carrier** — Both variants emit a repository LoRA. The evolutionary version keeps a GRU state that summarizes the processed diffs.
 - **Runtime** — The static version compiles once and reuses the adapter. The evolutionary version updates its state as commits arrive and generates a refreshed adapter.
 

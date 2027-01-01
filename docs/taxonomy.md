@@ -13,6 +13,16 @@ Each paper has one primary family based on the capability it produces or studies
 
 Choose the family that matches the primary contribution when the same input appears in several families. **User as Engram** uses a profile to preserve per-user knowledge, so it belongs in Knowledge & Memory Internalization. **Profile-to-PEFT** uses a profile to adapt a model to a user, so it belongs in Domain, User & Modality Specialization. Both use the `profile/history` tag. [User as Engram](https://arxiv.org/abs/2606.19172) · [Profile-to-PEFT](https://arxiv.org/abs/2510.16282)
 
+What runs after generation also matters. [MoEGen](https://arxiv.org/html/2608.03275#S3) routes among expert codes to produce a LoRA for each input. The original language model applies that update, so the paper belongs to Task, Skill & Behavior Conditioning. [TeNet](reading-notes/specialists.md#tenet) produces a complete policy that can control a robot on its own.
+
+## Reading the two tables
+
+The [README](../README.md#taxonomy) gives a short description for each method. The [comparison matrix](comparison.md) explains the mechanism and lists each paper once, with its primary family first. A secondary listing in the README links back to the main entry and does not increase the badge counts.
+
+- **Context source** names the input to the writer or generator. For [Code2LoRA](reading-notes/specialization.md#code2lora), Evo starts from a repository snapshot and then reads code changes.
+- **Carrier** names what stores or applies the capability. Use `LoRA` when the difference is a layer choice or a training rule. Use `→` for conversion, `+` for parts used together and `or` for alternatives. For [MemDelta](reading-notes/memory.md#memdelta), `State → LoRA` shows that new observations update a persistent state and the model uses a decoded adapter.
+- **Runtime** says when the model creates, selects, updates or reuses the carrier. Distinguish one adapter per document from one per query. Mention optimization when adaptation requires it.
+
 ## Context source, Carrier, and Runtime
 
 | Dimension | What it describes | Tags |

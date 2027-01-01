@@ -9,7 +9,6 @@ These papers generate or study specialists and programs represented in weights. 
 - [TeNet: Text-to-Network for Compact Policy Synthesis](#tenet)
 - [Program-as-Weights: A Programming Paradigm for Fuzzy Functions](#program-as-weights)
 - [Model of Models: When Does Emitting a Specialist Beat Attending, Adapting, or Tuning? A Controlled Cross-Domain Study of Amortized Weight Generation](#model-of-models)
-- [MoEGen: Mixture-of-Experts for Instance-Adaptive LoRA Generation](#moegen)
 - [On-the-fly Weight Generation: A Hypernetwork Proof of Concept on ARC-1D](#on-the-fly-weight-generation)
 - [Weight-Space Programming of Policies and Their Verification via Model Checking](#weight-space-policy-programming)
 - [Compiling Known Rules into Compact Neural Agents: Weight-Space Programming on Unseen Games](#rules-to-neural-agents)
@@ -32,7 +31,7 @@ On Meta-World MT50, Table 1 of the arXiv version reports 98% success for a 40,00
 
 Program-as-Weights compiles natural-language descriptions of fuzzy functions into programs that a small shared language model can execute repeatedly.
 
-- **Context source** — The input is a function specification, such as a text transformation. The compiler can also create a short discrete program with reformulations and examples.
+- **Context source** — The user describes the function in natural language and can supply example input–output pairs. The compiler generates a pseudo-program from this specification. [§2](https://arxiv.org/html/2607.02512v2#S2)
 - **Carrier** — The main artifact is a LoRA plus the discrete program. The frozen Qwen3-0.6B interpreter receives both at execution. A prefix-KV version provides an alternative.
 - **Runtime** — The function is compiled once and applied to new inputs by the same interpreter. The cost of compilation can be shared across calls.
 
@@ -45,22 +44,10 @@ Table 1 compares the LoRA and prefix-tuning variants on FuzzyBench at matched tr
 Model of Models compares shared weights, in-context attention, test-time optimization, and weight emission to map when an emitted specialist is worth using.
 
 - **Context source** — Support examples identify a task. The study compares several domains, including regression, generation, sequence modeling, control, and tabular prediction.
-- **Carrier** — Depending on the task, the emitter produces a small specialist network or a low-rank update on a backbone.
+- **Carrier** — Depending on the task, the emitter produces a small specialist network, FiLM parameters or a low-rank update for a backbone.
 - **Runtime** — The emission path compiles the support set once and reuses its weights. Other paths keep the support in context or run task-specific optimization.
 
-Table 2 separates the gains from parallel decoding and from weight emission in shape generation. In high-dimensional sequence modeling, matched-budget one-pass emission recovers only part of the benefit of in-context attention. The case for emission depends on task structure and how often a specialist is reused. [Paper](https://arxiv.org/abs/2608.21386) · [Full text](https://arxiv.org/html/2608.21386), §4 and Table 2.
-
-<a name="moegen"></a>
-
-### MoEGen: Mixture-of-Experts for Instance-Adaptive LoRA Generation
-
-MoEGen routes among compact expert codes to generate instance-specific LoRA weights.
-
-- **Context source** — The input embedding conditions the router, alongside the destination layer and weight-matrix identity.
-- **Carrier** — Expert codes drive generation of low-rank factors. The layer update combines routed A factors with a learned B factor.
-- **Runtime** — Top-k routing and adapter generation run for each input. The source model remains frozen at inference.
-
-The commonsense reasoning suite tests the generated adapters across three backbones. The cross-domain ablation in Section 4.4 varies the size of the code pool. The created object is an instance-specific update applied to the source model. [Paper](https://arxiv.org/abs/2608.03275) · [Full text](https://arxiv.org/html/2608.03275), §4.4.
+Table 2 separates the gains from parallel decoding and from weight emission in shape generation. In high-dimensional sequence modeling, matched-budget one-pass emission recovers only part of the benefit of in-context attention. The case for emission depends on task structure and how often a specialist is reused. [Paper](https://arxiv.org/abs/2608.21386) · [Full text](https://arxiv.org/pdf/2608.21386), §4 and Table 2.
 
 <a name="on-the-fly-weight-generation"></a>
 
@@ -92,7 +79,7 @@ The policy and the environment induce a Markov chain that Storm checks against t
 
 This work tests whether a language model can compile game rules directly into small neural agents.
 
-- **Context source** — The compiler reads simulator code for the paper's games with held-out levels removed. Some settings also provide feedback from tools.
+- **Context source** — The compiler sees game rules, simulator code with held-out levels removed, and starting observations from support levels. Some settings also provide feedback from tools.
 - **Carrier** — The generated artifact is a complete recurrent policy network. The fixed architecture is about 57,000 parameters, while an exploratory setting permits custom architectures.
 - **Runtime** — The model writes the weights during compilation. The resulting policy runs on unseen levels, renderings, or initial states without a language model in the control loop.
 

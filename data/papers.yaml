@@ -1,5 +1,5 @@
 schema_version: 2
-last_verified: '2026-11-30'
+last_verified: '2027-01-01'
 scope: 'Context-conditioned parameter generation or parameterized capability: a learned map turns text, memory, skills, profiles,
   modalities, rules, or trajectories into LoRA-like updates, latent state, adapters, or compact specialist weights.'
 taxonomy:
@@ -24,12 +24,15 @@ entries:
   - demonstrations
   - profile/history
   context_source_detail: Documents, in-context demonstrations, or prior user conversations
+  context_source_short: Documents, demonstrations or dialogue
   carrier:
   - low-rank-update
+  carrier_short: Low-rank update
   runtime:
   - one-shot-reusable
   - online-update
   runtime_detail: Accumulate second-order statistics as chunks arrive, refresh the update, and reuse it for later queries
+  runtime_short: Generate once or update as new chunks arrive.
   role: method
   paper: https://arxiv.org/abs/2411.05877
   paper_pdf: https://arxiv.org/pdf/2411.05877
@@ -50,12 +53,17 @@ entries:
   context_source:
   - demonstrations
   - document
-  context_source_detail: Streaming in-context demonstrations or text evicted from a sliding window
+  context_source_detail: Streaming demonstrations or the key and value states of chunks evicted from the sliding window
+  context_source_short: Streaming examples or evicted KV states
   carrier:
+  - latent-state
   - low-rank-update
+  carrier_detail: Recurrent context state projected into low-rank weight updates
+  carrier_short: State → low-rank update
   runtime:
   - recurrent
   runtime_detail: Update the recurrent state and low-rank weights as context blocks arrive
+  runtime_short: Update the state and effective weights per chunk.
   role: memory-system
   paper: https://arxiv.org/abs/2411.09289
   paper_pdf: https://arxiv.org/pdf/2411.09289
@@ -76,12 +84,14 @@ entries:
   context_source:
   - document
   context_source_detail: Source documents or text passages
+  context_source_short: Documents
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   - recurrent
   runtime_detail: Generate once per context for reuse. SHINE-R processes chunks recurrently and concatenates their LoRAs
+  runtime_short: Compile once per document. SHINE-R combines chunks recurrently.
   role: method
   paper: https://proceedings.mlr.press/v306/liu26ek.html
   paper_pdf: https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26ek/liu26ek.pdf
@@ -103,11 +113,13 @@ entries:
   - document
   - multimodal
   context_source_detail: Source documents or passages, with visual input in a zero-shot variant
+  context_source_short: Documents
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Generate a LoRA from the context once and reuse it across questions
+  runtime_short: Compile once per document and reuse across questions.
   role: method
   paper: https://proceedings.mlr.press/v306/charakorn26a.html
   paper_pdf: https://raw.githubusercontent.com/mlresearch/v306/main/assets/charakorn26a/charakorn26a.pdf
@@ -119,7 +131,7 @@ entries:
   arxiv_id: "2605.28889"
   arxiv_v1_date: "2026-05-27"
   arxiv_v1_url: "https://arxiv.org/abs/2605.28889v1"
-  title: Context Distillation as Latent Memory Management
+  title: 'From Context Distillation to Latent Memory Management: Selecting and Activating Distilled Memories'
   year: 2026
   venue: arXiv
   scope: core
@@ -128,18 +140,20 @@ entries:
   context_source:
   - document
   context_source_detail: Source documents, each distilled separately
+  context_source_short: Individual documents
   carrier:
   - LoRA
   runtime:
   - offline-distillation
   - retrieval-routing
   runtime_detail: Distill one LoRA per document. Retrieve and route to a single adapter per query, then gate its use
+  runtime_short: Distill one LoRA per document. Select one or use the base model per query.
   role: memory-system
   paper: https://arxiv.org/abs/2605.28889
   paper_pdf: https://arxiv.org/pdf/2605.28889
   code: null
   status: preprint
-  notes: Classified from the supplied corpus.
+  notes: The current title follows arXiv v2. Routing selects one candidate and Self-Gating decides whether to enable it.
 - id: self-evolving-agents
   short_name: "TMEM"
   arxiv_id: "2606.04536"
@@ -154,6 +168,7 @@ entries:
   context_source:
   - trajectory/experience
   context_source_detail: Agent actions, observations, and feedback distilled into question–answer examples
+  context_source_short: Agent interactions and feedback
   carrier:
   - LoRA
   carrier_detail: Fast LoRA with a fixed A factor
@@ -161,6 +176,7 @@ entries:
   - online-update
   - TTT
   runtime_detail: At a memory-write boundary, update the LoRA B factor with gradients and use it in later rollout steps
+  runtime_short: Train one LoRA factor at each memory write and reuse it later.
   role: memory-system
   paper: https://arxiv.org/abs/2606.04536
   paper_pdf: https://arxiv.org/pdf/2606.04536
@@ -181,12 +197,15 @@ entries:
   context_source:
   - document
   context_source_detail: Document passages decomposed into typed, evidence-bearing atoms
+  context_source_short: Document passages
   carrier:
   - micro-LoRA
   carrier_detail: micro-LoRA with optional micro-KV
+  carrier_short: Micro-LoRA + optional micro-KV
   runtime:
   - retrieval-composition
   runtime_detail: Compile document atoms once. Retrieve and compose the relevant atoms for each query
+  runtime_short: Compile once. Retrieve and combine memory units per query.
   role: memory-system
   paper: https://arxiv.org/abs/2606.12400
   paper_pdf: https://arxiv.org/pdf/2606.12400
@@ -207,12 +226,15 @@ entries:
   context_source:
   - profile/history
   context_source_detail: Per-user facts represented as trigger–answer associations
+  context_source_short: User facts and recall cues
   carrier:
   - Engram-edit
   carrier_detail: Hash-addressed Engram table edits
+  carrier_short: Engram table entries
   runtime:
   - online-update
   runtime_detail: Write local rows with a closed-form or gradient-based update. Read them by hashed trigger at inference
+  runtime_short: Edit user-specific rows and retrieve them by hashed cues.
   role: memory-system
   paper: https://arxiv.org/abs/2606.19172
   paper_pdf: https://arxiv.org/pdf/2606.19172
@@ -234,13 +256,16 @@ entries:
   subcategory: experience distillation
   context_source:
   - trajectory/experience
-  context_source_detail: Recorded agent trials used by a teacher to generate decisions at past branch points
+  context_source_detail: Recorded trials with observations, actions and outcomes. The student sees the history up to each decision
+  context_source_short: Recorded agent trials
   carrier:
   - policy-weights
   carrier_detail: Distilled student policy weights
+  carrier_short: Policy weights
   runtime:
   - offline-distillation
   runtime_detail: Distill the teacher's decisions offline. A continual variant repeats experience collection and training
+  runtime_short: Distill decisions from recorded trials into a reusable policy.
   role: method
   paper: https://arxiv.org/abs/2607.21051
   paper_pdf: https://arxiv.org/pdf/2607.21051
@@ -262,13 +287,16 @@ entries:
   - profile/history
   - trajectory/experience
   context_source_detail: Interaction histories encoded as selected hidden states
+  context_source_short: Interaction history
   carrier:
   - latent-state
   carrier_detail: Persistent local memory matrices with memory attention
+  carrier_short: Memory matrices
   runtime:
   - recurrent
   - online-update
   runtime_detail: Select informative tokens after each interaction and update memory through a gradient-free forward pass
+  runtime_short: Select tokens after each turn and update memory without gradients.
   role: memory-system
   paper: https://arxiv.org/abs/2607.26760
   paper_pdf: https://arxiv.org/pdf/2607.26760
@@ -289,14 +317,18 @@ entries:
   context_source:
   - document
   - text-evidence
-  context_source_detail: Documents and successive factual corrections
+  - query
+  context_source_detail: Documents and successive corrections, with the current question used to select local evidence
+  context_source_short: Documents, corrections and questions
   carrier:
   - LoRA
   carrier_detail: Separate global and local-evidence LoRAs
+  carrier_short: Global and local LoRAs
   runtime:
   - online-update
   - query-conditioned
   runtime_detail: Refresh the global LoRA after corrections. Select and compile local evidence per query, then fuse the predictions
+  runtime_short: Refresh the global LoRA on edits. Compile local evidence and fuse predictions per query.
   role: memory-system
   paper: https://arxiv.org/abs/2609.14168
   paper_pdf: https://arxiv.org/pdf/2609.14168
@@ -317,13 +349,16 @@ entries:
   context_source:
   - document
   context_source_detail: Document passages seed candidate codes. Subsequent turns supply routing evidence
+  context_source_short: Passages and follow-up queries
   carrier:
   - latent-state
   - LoRA
   carrier_detail: Posterior over candidate codes and SHINE-style FFN LoRA
+  carrier_short: Routing state + LoRA
   runtime:
   - recurrent
   runtime_detail: Compile evidence codes once. Update the posterior across turns and apply the selected low-rank weights
+  runtime_short: Compile candidates once. Update their probabilities across turns.
   role: memory-system
   paper: https://arxiv.org/abs/2609.18842
   paper_pdf: https://arxiv.org/pdf/2609.18842
@@ -344,13 +379,16 @@ entries:
   context_source:
   - profile/history
   context_source_detail: Ordered sessions of user dialogue, task interactions, and agent tool use
+  context_source_short: Consecutive interaction sessions
   carrier:
   - latent-state
   - LoRA
   carrier_detail: Persistent latent memory and backbone-specific LoRA
+  carrier_short: State → LoRA
   runtime:
   - recurrent
   runtime_detail: Consolidate the latent memory after each session and decode it to LoRA for the target backbone
+  runtime_short: Update memory after each session and decode it for the target model.
   role: memory-system
   paper: https://arxiv.org/abs/2609.23466
   paper_pdf: https://arxiv.org/pdf/2609.23466
@@ -370,15 +408,18 @@ entries:
   subcategory: decodable document representations
   context_source:
   - document
-  context_source_detail: Documents, especially scientific abstracts used for retrieval and idea composition
+  context_source_detail: Scientific paper titles and abstracts for retrieval and composition
+  context_source_short: Paper titles and abstracts
   carrier:
   - latent-state
   - LoRA
-  carrier_detail: Decodable document embedding and LoRA
+  carrier_detail: A document representation that decodes into LoRA, with a pooled view for retrieval
+  carrier_short: Embedding → LoRA
   runtime:
   - one-shot-reusable
   - composition
-  runtime_detail: Encode documents once. Retrieve, average, or interpolate embeddings, then decode selected representations to LoRA
+  runtime_detail: Search pooled representations. Decode full tensors or combinations of them into LoRA for generation
+  runtime_short: Search pooled embeddings. Decode full representations into LoRA.
   role: analysis
   paper: https://arxiv.org/abs/2609.38374
   paper_pdf: https://arxiv.org/pdf/2609.38374
@@ -399,11 +440,13 @@ entries:
   context_source:
   - document
   context_source_detail: Plain-text documents, including articles and books
+  context_source_short: Documents
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Generate LoRA blocks for document chunks and concatenate them into a reusable adapter
+  runtime_short: Compile chunks into one reusable document adapter.
   role: method
   paper: https://arxiv.org/abs/2610.11715
   paper_pdf: https://arxiv.org/pdf/2610.11715
@@ -424,13 +467,16 @@ entries:
   context_source:
   - profile/history
   context_source_detail: User interaction history with preferences and later corrections
+  context_source_short: User histories and preference changes
   carrier:
   - latent-state
   - LoRA
   carrier_detail: Pooled evidence and recurrent associative state decoded to LoRA
+  carrier_short: State → LoRA
   runtime:
   - recurrent
   runtime_detail: Pool evidence and run ordered delta updates over the history, then decode the fused state to LoRA
+  runtime_short: Combine pooled and sequential evidence to update memory.
   role: memory-system
   paper: https://arxiv.org/abs/2610.11776
   paper_pdf: https://arxiv.org/pdf/2610.11776
@@ -438,33 +484,36 @@ entries:
   status: preprint
   notes: Classified from the supplied corpus.
 - id: context-into-weights
-  short_name: "Context-as-Weights"
+  short_name: "Test-time Context Encoding"
   arxiv_id: "2610.17686"
   arxiv_v1_date: "2026-10-13"
   arxiv_v1_url: "https://arxiv.org/abs/2610.17686v1"
-  title: 'Encoding Context into LLM Weights: What Makes It Context?'
+  title: Test-time Context Encoding
   year: 2026
   venue: arXiv
   scope: adjacent
   primary_category: memory
-  subcategory: context boundary analysis
+  subcategory: addressable context encoding
   context_source:
   - document
   - text-evidence
   context_source_detail: Document or text blocks, including facts or unanswered questions, associated with an identifier
+  context_source_short: Text chunks with identifiers
   carrier:
   - fast-weights
-  carrier_detail: Direct updates to the final FFN's original weights
+  carrier_detail: Temporary edits to the original weights of the final feed-forward layer in the main experiments
+  carrier_short: FFN weight edits
   runtime:
   - TTT
   - one-shot-reusable
-  runtime_detail: Optimize the selected weights on each context chunk. Invoke the encoded context by ID and reset the weights after use
+  runtime_detail: Optimize the selected weights for each context chunk. Recall chunks by ID and restore the original weights when the context expires
+  runtime_short: Optimize per chunk. Recall by ID and reset when no longer needed.
   role: analysis
   paper: https://arxiv.org/abs/2610.17686
   paper_pdf: https://arxiv.org/pdf/2610.17686
   code: null
   status: preprint
-  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
+  notes: The current title follows arXiv v2. Addressable Context Encoding gives each context chunk a distinct identifier.
 - id: cortex
   short_name: "Cortex"
   arxiv_id: "2610.20399"
@@ -482,14 +531,17 @@ entries:
   - instruction/policy
   - trajectory/experience
   context_source_detail: Factual edits, API documentation, behavioral instructions, or agent experience
+  context_source_short: Facts, API docs, instructions or experience
   carrier:
   - LoRA
   - adapter
   carrier_detail: LoRA on FFN projections or extra nonlinear FFN channels
+  carrier_short: LoRA or extra FFN channels
   runtime:
   - offline-distillation
   - online-update
   runtime_detail: Generate likely queries, distill the answers into new parameters, then reuse the model without the source context
+  runtime_short: Distill answers to generated questions, then answer without the source.
   role: method
   paper: https://arxiv.org/abs/2610.20399
   paper_pdf: https://arxiv.org/pdf/2610.20399
@@ -511,11 +563,13 @@ entries:
   - document
   - query
   context_source_detail: Source document represented by its KV cache, plus the current question
+  context_source_short: Document KV cache and current question
   carrier:
   - LoRA
   runtime:
   - query-conditioned
   runtime_detail: Reuse the document KV cache and generate a LoRA per question. A hybrid variant also reads selected document KV
+  runtime_short: Reuse the cache to generate a fresh adapter per question.
   role: method
   paper: https://arxiv.org/abs/2610.24107
   paper_pdf: https://arxiv.org/pdf/2610.24107
@@ -537,13 +591,16 @@ entries:
   - profile/history
   - trajectory/experience
   context_source_detail: Completed interaction turns containing user inputs and model responses
+  context_source_short: Conversation turns
   carrier:
   - latent-state
   carrier_detail: Multi-channel recurrent memory matrices with optional storage experts
+  carrier_short: Memory matrices
   runtime:
   - recurrent
   - online-update
   runtime_detail: Update memory token by token after each turn and read it through memory attention during subsequent inference
+  runtime_short: Update memory token by token after each turn. Read it via attention.
   role: memory-system
   paper: https://arxiv.org/abs/2610.26825
   paper_pdf: https://arxiv.org/pdf/2610.26825
@@ -564,12 +621,14 @@ entries:
   context_source:
   - document
   context_source_detail: Document passages encoded as cross-layer hidden states
+  context_source_short: Documents
   carrier:
   - LoRA
   carrier_detail: FFN LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Generate the adapter once per document and reuse it across questions
+  runtime_short: Compile once per document and reuse across questions.
   role: method
   paper: https://arxiv.org/abs/2610.38356
   paper_pdf: https://arxiv.org/pdf/2610.38356
@@ -590,13 +649,16 @@ entries:
   context_source:
   - profile/history
   context_source_detail: Sequential observations, including completed question–answer turns
+  context_source_short: Sequential observations
   carrier:
   - latent-state
   - LoRA
-  carrier_detail: Persistent latent state with a gated LoRA readout
+  carrier_detail: Persistent latent state with several readout options, including gated LoRA
+  carrier_short: Memory state
   runtime:
   - recurrent
   runtime_detail: Update state after each observation and use it to condition later predictions. Other readout interfaces are also evaluated
+  runtime_short: Update after each observation. Read via gated LoRA or other interfaces.
   role: memory-system
   paper: https://arxiv.org/abs/2611.16375
   paper_pdf: https://arxiv.org/pdf/2611.16375
@@ -617,14 +679,17 @@ entries:
   context_source:
   - profile/history
   context_source_detail: Past conversation sessions encoded from backbone activations
+  context_source_short: Conversation sessions
   carrier:
   - latent-state
   - LoRA
-  carrier_detail: Recurrent latent workspace and FFN LoRA
+  carrier_detail: Recurrent state decoded into an FFN LoRA, plus an episodic buffer of source text
+  carrier_short: '(State → LoRA) + text buffer'
   runtime:
   - recurrent
   - one-shot-reusable
   runtime_detail: Consolidate each session in a forward pass. Reuse the cached LoRA and retrieve verbatim evidence per query
+  runtime_short: Update memory per session. Reuse LoRA and retrieve text per query.
   role: memory-system
   paper: https://arxiv.org/abs/2611.20759
   paper_pdf: https://arxiv.org/pdf/2611.20759
@@ -645,12 +710,14 @@ entries:
   context_source:
   - document
   context_source_detail: A given set of source documents
+  context_source_short: Multiple documents
   carrier:
   - LoRA
   runtime:
   - composition
   - one-shot-reusable
   runtime_detail: Merge document embeddings and decode a single fixed-rank LoRA for the document set
+  runtime_short: Merge embeddings and decode one adapter for the set.
   role: method
   paper: https://arxiv.org/abs/2611.33048
   paper_pdf: https://arxiv.org/pdf/2611.33048
@@ -674,12 +741,15 @@ entries:
   - rules/specification
   - document
   context_source_detail: Synthetic facts, worked examples with optional rule definitions, and story text
+  context_source_short: Facts, examples, rules or stories
   carrier:
   - fast-weights
   carrier_detail: Direct associative updates to selected MLP down-projection weights
+  carrier_short: MLP weight edits
   runtime:
   - one-shot-reusable
   runtime_detail: Write from local activations and targets without backpropagation, then reuse the weights for recall or rule application
+  runtime_short: Write associations without backpropagation and reuse the edited model.
   role: method
   paper: https://arxiv.org/abs/2612.23547
   paper_pdf: https://arxiv.org/pdf/2612.23547
@@ -701,13 +771,16 @@ entries:
   - document
   - query
   context_source_detail: Shared documents and incoming inference requests
+  context_source_short: Shared document and incoming requests
   carrier:
   - adapter
   - low-rank-update
-  carrier_detail: Attention output adapters fitted by ridge regression or direct low-rank updates
+  carrier_detail: Attention output adapters fitted by dense ridge regression or direct low-rank updates
+  carrier_short: Dense or low-rank adapters
   runtime:
   - online-update
-  runtime_detail: Learn during serving, then replace the document with the fitted adapter
+  runtime_detail: Fit across incoming requests with the shared document present. Once the adapter is ready, omit the document
+  runtime_short: Fit across requests, then answer without the document.
   role: method
   paper: https://arxiv.org/abs/2612.26372
   paper_pdf: https://arxiv.org/pdf/2612.26372
@@ -729,13 +802,16 @@ entries:
   - document
   - profile/history
   context_source_detail: Evicted context chunks from a streaming language model
+  context_source_short: Context leaving the active window
   carrier:
   - fast-weights
   carrier_detail: Fast weights of a fixed-size external memory MLP
+  carrier_short: External fast weights
   runtime:
   - recurrent
   - online-update
   runtime_detail: Incrementally write evicted context without gradients and retrieve memory tokens through a learned gate
+  runtime_short: Update an external MLP per chunk and read memory tokens on demand.
   role: memory-system
   paper: https://arxiv.org/abs/2612.27029
   paper_pdf: https://arxiv.org/pdf/2612.27029
@@ -758,14 +834,17 @@ entries:
   - text-evidence
   - demonstrations
   context_source_detail: Document blocks, factual revisions, and optional QA supervision
+  context_source_short: Document blocks and revisions
   carrier:
   - LoRA
   - latent-state
   carrier_detail: Versioned LoRA or KV blocks
+  carrier_short: LoRA or KV blocks
   runtime:
   - retrieval-routing
   - online-update
-  runtime_detail: Compile and selectively activate blocks. Recompile affected blocks and support rollback
+  runtime_detail: Generate or train individual blocks, select them per query, and retain prior versions for rollback after edits
+  runtime_short: Generate or train blocks. Select by query, edit or roll back.
   role: memory-system
   paper: https://arxiv.org/abs/2612.32195
   paper_pdf: https://arxiv.org/pdf/2612.32195
@@ -786,14 +865,17 @@ entries:
   context_source:
   - profile/history
   context_source_detail: Ordered dialogue sessions containing user preferences and unrelated turns
+  context_source_short: Dialogue sessions and preference changes
   carrier:
   - latent-state
   - LoRA
   carrier_detail: Fixed-size recurrent state decoded into LoRA
+  carrier_short: State → LoRA
   runtime:
   - recurrent
   - one-shot-reusable
   runtime_detail: Update the state after each session with selective delta-rule writes, then reuse the decoded LoRA across queries
+  runtime_short: Revise memory per session and reuse the decoded adapter across queries.
   role: memory-system
   paper: https://arxiv.org/abs/2612.32931
   paper_pdf: https://arxiv.org/pdf/2612.32931
@@ -814,13 +896,16 @@ entries:
   context_source:
   - document
   context_source_detail: Documents with controlled paraphrases and factual edits
+  context_source_short: Paraphrases and factual edits
   carrier:
   - LoRA
   - low-rank-update
   carrier_detail: Document LoRA or a compact core with shared low-rank factors
+  carrier_short: LoRA or shared-basis core
   runtime:
   - one-shot-reusable
   runtime_detail: Generate once per document and compare weight similarity with changes in answer distributions
+  runtime_short: Compare weight similarity with changes in answer distributions.
   role: analysis
   paper: https://arxiv.org/abs/2612.35664
   paper_pdf: https://arxiv.org/pdf/2612.35664
@@ -832,7 +917,7 @@ entries:
   arxiv_id: "2501.17635"
   arxiv_v1_date: "2025-01-29"
   arxiv_v1_url: "https://arxiv.org/abs/2501.17635v1"
-  title: 'ICM-LoRA: In-Context Meta LoRA Generation'
+  title: In-Context Meta LoRA Generation
   year: 2025
   venue: IJCAI
   scope: precursor
@@ -843,11 +928,13 @@ entries:
   - demonstrations
   - multimodal
   context_source_detail: Task descriptions or visual examples encoded as task vectors
+  context_source_short: Task descriptions or examples
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Sample a task-conditioned LoRA with a conditional VAE and reuse it for that task
+  runtime_short: Sample one adapter per task and reuse it.
   role: method
   paper: https://arxiv.org/abs/2501.17635
   paper_pdf: https://arxiv.org/pdf/2501.17635
@@ -868,11 +955,13 @@ entries:
   context_source:
   - task-description
   context_source_detail: Natural-language task descriptions, or task IDs for reconstructing known adapters
+  context_source_short: Task descriptions
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Generate one LoRA per task condition and reuse it across task inputs
+  runtime_short: Generate once per task and reuse across inputs.
   role: method
   paper: https://arxiv.org/abs/2506.06105
   paper_pdf: https://arxiv.org/pdf/2506.06105
@@ -895,11 +984,13 @@ entries:
   - demonstrations
   - instruction/policy
   context_source_detail: Task-specific system prompts with descriptions, few-shot examples, role instructions, or conversation formats
+  context_source_short: Task prompts and examples
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Assemble a task LoRA from routed experts in the cloud, then merge it into the edge model for reuse
+  runtime_short: Generate in the cloud and merge into the edge model.
   role: method
   paper: https://proceedings.mlr.press/v267/xiao25e.html
   paper_pdf: https://raw.githubusercontent.com/mlresearch/v267/main/assets/xiao25e/xiao25e.pdf
@@ -921,12 +1012,14 @@ entries:
   - task-description
   - instruction/policy
   context_source_detail: Descriptions of target tasks or cultural norms and values
+  context_source_short: Task descriptions or cultural norms
   carrier:
   - LoRA
   carrier_detail: LoRA with shared factors and context-dependent modulation
   runtime:
   - one-shot-reusable
   runtime_detail: Generate the modulation coefficients once per condition and reuse the resulting update
+  runtime_short: Generate coefficients for shared LoRA factors per condition.
   role: method
   paper: http://arxiv.org/abs/2510.19733
   paper_pdf: https://arxiv.org/pdf/2510.19733
@@ -938,7 +1031,7 @@ entries:
   arxiv_id: "2605.01973"
   arxiv_v1_date: "2026-05-03"
   arxiv_v1_url: "https://arxiv.org/abs/2605.01973v1"
-  title: 'Learn-To-Learn on Arbitrary Textual Conditioning: A Hypernetwork-Driven Meta-Gated LLM'
+  title: 'Learn-to-learn on Arbitrary Textual Conditioning: A Hypernetwork-Driven Meta-gated LLM'
   year: 2026
   venue: peer-reviewed venue
   scope: core
@@ -948,12 +1041,15 @@ entries:
   - task-description
   - instruction/policy
   context_source_detail: Text describing a task, domain, persona, style, sentiment, or emotion
+  context_source_short: Text describing the desired behavior
   carrier:
   - FFN-gate
   carrier_detail: Layerwise β-SwiGLU gates
+  carrier_short: FFN gates
   runtime:
   - one-shot-reusable
   runtime_detail: Predict the gate parameters from the text condition and apply them across inputs with that condition
+  runtime_short: Predict gates once per condition and reuse them.
   role: method
   paper: https://proceedings.mlr.press/v306/ji26i.html
   paper_pdf: https://raw.githubusercontent.com/mlresearch/v306/main/assets/ji26i/ji26i.pdf
@@ -975,12 +1071,15 @@ entries:
   - demonstrations
   - text-evidence
   context_source_detail: Labeled support examples or token sequences encoded as key–value pairs
+  context_source_short: Labeled examples or token sequences
   carrier:
   - fast-weights
   carrier_detail: Fixed-size associative fast-weight matrices with a residual readout for language models
+  carrier_short: Fast weights
   runtime:
   - one-shot-reusable
   runtime_detail: Compute fast weights in closed form at test time and reuse them across queries
+  runtime_short: Fit associations in closed form and reuse across queries.
   role: method
   paper: https://arxiv.org/abs/2605.04651
   paper_pdf: https://arxiv.org/pdf/2605.04651
@@ -1002,11 +1101,13 @@ entries:
   - query
   - instruction/policy
   context_source_detail: Current question and sender role prompts, encoded as sender hidden states
+  context_source_short: Question and agent roles
   carrier:
   - LoRA
   runtime:
   - query-conditioned
   runtime_detail: Generate and fuse sender-specific LoRA updates for the question, then remove the patch after answering
+  runtime_short: Fuse sender updates for one question, then remove them.
   role: behavior-control
   paper: https://arxiv.org/abs/2605.13839
   paper_pdf: https://arxiv.org/pdf/2605.13839
@@ -1027,11 +1128,13 @@ entries:
   context_source:
   - rules/specification
   context_source_detail: Text specifying a fingerprint's trigger and target response
+  context_source_short: Trigger and target response
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Generate and attach a reusable LoRA. Probe the resulting model with the trigger to verify the fingerprint
+  runtime_short: Generate once and probe the adapted model with a trigger.
   role: behavior-control
   paper: https://arxiv.org/abs/2605.18474
   paper_pdf: https://arxiv.org/pdf/2605.18474
@@ -1052,12 +1155,14 @@ entries:
   context_source:
   - skill
   context_source_detail: Natural-language skill documents
+  context_source_short: Skill documents
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   - composition
-  runtime_detail: Compile skill documents into reusable LoRAs. Select or combine skills at inference
+  runtime_detail: Compile skill documents once. Load or combine adapters after a separate selection step
+  runtime_short: Load or combine precompiled adapters selected for the task.
   role: behavior-control
   paper: https://arxiv.org/abs/2606.06087
   paper_pdf: https://arxiv.org/pdf/2606.06087
@@ -1079,12 +1184,14 @@ entries:
   - skill
   - demonstrations
   context_source_detail: Skill documents used to synthesize task–target response training pairs
+  context_source_short: Skill documents
   carrier:
   - LoRA
   runtime:
   - offline-training
   - one-shot-reusable
   runtime_detail: Train one LoRA per skill offline, then load it by skill ID
+  runtime_short: Train offline on generated examples, then load by skill.
   role: behavior-control
   paper: https://arxiv.org/abs/2606.16769
   paper_pdf: https://arxiv.org/pdf/2606.16769
@@ -1106,13 +1213,15 @@ entries:
   - skill
   - verbal-feedback
   context_source_detail: Skill documents, including skills revised from task feedback
+  context_source_short: Skills and task feedback
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   - online-update
   - composition
-  runtime_detail: Compile and reuse skill LoRAs. An online variant recompiles revised skills and merges them across tasks
+  runtime_detail: Compile and reuse skill LoRAs. An online variant revises skills with feedback and merges updates from solved tasks
+  runtime_short: Compile each skill. The online variant revises skills and merges verified updates.
   role: behavior-control
   paper: https://arxiv.org/abs/2606.30015
   paper_pdf: https://arxiv.org/pdf/2606.30015
@@ -1134,17 +1243,46 @@ entries:
   context_source:
   - instruction/policy
   context_source_detail: Descriptions of the selected safety policies
+  context_source_short: Selected safety policies
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Generate a LoRA for the chosen policy subset and reuse it across requests
+  runtime_short: Generate one adapter for each policy subset and reuse it.
   role: behavior-control
   paper: https://arxiv.org/abs/2607.27594
   paper_pdf: https://arxiv.org/pdf/2607.27594
   code: null
   status: preprint
   notes: Classified from the supplied corpus.
+- id: moegen
+  short_name: "MoEGen"
+  arxiv_id: "2608.03275"
+  arxiv_v1_date: "2026-08-04"
+  arxiv_v1_url: "https://arxiv.org/abs/2608.03275v1"
+  title: 'MoEGen: Mixture-of-Experts for Instance-Adaptive LoRA Generation'
+  year: 2026
+  venue: arXiv
+  scope: adjacent
+  primary_category: skill-behavior
+  subcategory: instance-adaptive generation
+  context_source:
+  - query
+  context_source_detail: Current input prompt
+  context_source_short: Current prompt
+  carrier:
+  - LoRA
+  runtime:
+  - query-conditioned
+  runtime_detail: Route among expert codes and generate an instance-specific LoRA for the frozen backbone
+  runtime_short: Generate one adapter per input for the frozen model.
+  role: method
+  paper: https://arxiv.org/abs/2608.03275
+  paper_pdf: https://arxiv.org/pdf/2608.03275
+  code: null
+  status: preprint
+  notes: Expert codes condition LoRA generation for each input. The resulting update runs on the frozen language model.
 - id: kv-skill
   short_name: "KV-Skill"
   arxiv_id: "2608.05475"
@@ -1160,13 +1298,16 @@ entries:
   - skill
   - reward
   context_source_detail: Authored skill text, or task outcomes for the reward-trained variant
+  context_source_short: Skill text or rewards
   carrier:
   - operator
   carrier_detail: External factorized associative operator
+  carrier_short: Associative operator
   runtime:
   - offline-training
   - one-shot-reusable
   runtime_detail: Load an operator prepared through text conversion and registration or through reward training
+  runtime_short: Register a skill or learn it from rewards, then load it on demand.
   role: behavior-control
   paper: https://arxiv.org/abs/2608.05475
   paper_pdf: https://arxiv.org/pdf/2608.05475
@@ -1187,17 +1328,19 @@ entries:
   context_source:
   - query
   context_source_detail: Current input query
+  context_source_short: Current query
   carrier:
   - LoRA
   runtime:
   - query-conditioned
   runtime_detail: Predict a query-specific LoRA distribution and apply its mean or a sample
-  role: analysis
+  runtime_short: Predict a LoRA distribution per query. Use its mean or a sample.
+  role: method
   paper: https://arxiv.org/abs/2610.01934
   paper_pdf: https://arxiv.org/pdf/2610.01934
   code: null
   status: preprint
-  notes: Classified from the supplied corpus.
+  notes: The paper introduces a distributional hypernetwork and training objective for query-conditioned LoRA updates.
 - id: hyperthink
   short_name: "HyperThink"
   arxiv_id: "2610.03039"
@@ -1212,11 +1355,14 @@ entries:
   context_source:
   - query
   context_source_detail: Current reasoning question
+  context_source_short: Reasoning question
   carrier:
   - bias-update
+  carrier_short: Bias updates
   runtime:
   - query-conditioned
   runtime_detail: Predict and apply a bias update for each question
+  runtime_short: Predict a new bias adjustment per question.
   role: method
   paper: https://arxiv.org/abs/2610.03039
   paper_pdf: https://arxiv.org/pdf/2610.03039
@@ -1240,12 +1386,15 @@ entries:
   - demonstrations
   - profile/history
   context_source_detail: Three reference abstracts by the target author
+  context_source_short: Writing samples from one author
   carrier:
   - LoRA
   - activation-shift
+  carrier_short: LoRA or steering vector
   runtime:
   - one-shot-reusable
   runtime_detail: Predict a LoRA or a steering vector from the references and reuse it across writing requests
+  runtime_short: Predict once from samples and reuse for that author.
   role: behavior-control
   paper: https://doi.org/10.18653/2026.wnut-1.17
   paper_pdf: https://aclanthology.org/2026.wnut-1.17.pdf
@@ -1266,12 +1415,15 @@ entries:
   context_source:
   - instruction/policy
   context_source_detail: Instruction text and desired adherence level. Current and recent activations condition each edit
+  context_source_short: Instruction and desired adherence
   carrier:
   - activation-shift
   carrier_detail: Classifier-based activation edits
+  carrier_short: Activation edits
   runtime:
   - step-conditioned
   runtime_detail: Cache the instruction representation, then compute a new activation edit at each token
+  runtime_short: Adjust activation steering at each token.
   role: behavior-control
   paper: https://arxiv.org/abs/2610.31438
   paper_pdf: https://arxiv.org/pdf/2610.31438
@@ -1292,12 +1444,15 @@ entries:
   context_source:
   - skill
   context_source_detail: Natural-language retrieval-agent skill documents
+  context_source_short: Retrieval skills in text
   carrier:
   - activation-shift
   carrier_detail: Nonlinear low-rank activation shift after transformer blocks
+  carrier_short: Low-rank activation shifts
   runtime:
   - one-shot-reusable
   runtime_detail: Compile the skill once for reuse, with optional stepwise control of injection strength
+  runtime_short: Compile once per skill and scale the shift at each step if needed.
   role: behavior-control
   paper: https://arxiv.org/abs/2611.04497
   paper_pdf: https://arxiv.org/pdf/2611.04497
@@ -1320,11 +1475,13 @@ entries:
   - demonstrations
   - verbal-feedback
   context_source_detail: System prompt, few-shot demonstrations, and a bounded history of verbal skills and reflections
+  context_source_short: Task prompt, examples and feedback
   carrier:
   - LoRA
   runtime:
   - online-update
-  runtime_detail: After a failed trial, regenerate and replace the LoRA from supervisor feedback in a forward pass without gradient updates
+  runtime_detail: Generate an initial LoRA from the prompt and examples. After failure, replace it using supervisor feedback without gradients
+  runtime_short: Generate before the first trial. Replace after failure using feedback without gradients.
   role: behavior-control
   paper: https://arxiv.org/abs/2611.34440
   paper_pdf: https://arxiv.org/pdf/2611.34440
@@ -1344,8 +1501,8 @@ entries:
   subcategory: safety alignment for document adapters
   context_source:
   - document
-  - demonstrations
-  context_source_detail: Source documents with refusal and utility supervision during alignment
+  context_source_detail: Source documents. Refusal and utility examples supervise alignment during training
+  context_source_short: Documents
   carrier:
   - LoRA
   carrier_detail: Document LoRA combined with a safety LoRA or generated by an aligned hypernetwork
@@ -1353,6 +1510,7 @@ entries:
   - composition
   - one-shot-reusable
   runtime_detail: Compose a safety adapter after generation or generate aligned document adapters directly
+  runtime_short: Add a safety LoRA or generate an aligned document LoRA directly.
   role: behavior-control
   paper: https://arxiv.org/abs/2612.31772
   paper_pdf: https://arxiv.org/pdf/2612.31772
@@ -1375,13 +1533,16 @@ entries:
   - demonstrations
   - document
   context_source_detail: Task descriptions, task examples, or source documents
+  context_source_short: Task descriptions, examples or documents
   carrier:
   - LoRA
   - low-rank-update
   carrier_detail: Generated LoRA adapters and low-rank updates
+  carrier_short: LoRA or low-rank updates
   runtime:
   - one-shot-reusable
   runtime_detail: Generate adapters per condition and evaluate reuse, generalization, and sensitivity to mismatched inputs
+  runtime_short: Vary the input to test whether the generator uses it.
   role: analysis
   paper: https://arxiv.org/abs/2612.32552
   paper_pdf: https://arxiv.org/pdf/2612.32552
@@ -1404,11 +1565,13 @@ entries:
   - task-description
   - demonstrations
   context_source_detail: Task instruction and few-shot demonstrations
+  context_source_short: Task instructions and examples
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Generate a LoRA once per task for reuse. Further few-shot tuning is optional
+  runtime_short: Generate per task. Further few-shot tuning is optional.
   role: method
   paper: https://aclanthology.org/2024.findings-emnlp.956/
   paper_pdf: https://aclanthology.org/2024.findings-emnlp.956.pdf
@@ -1430,11 +1593,13 @@ entries:
   context_source:
   - task-description
   context_source_detail: Natural-language task descriptions
+  context_source_short: Task descriptions
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Sample a task-conditioned weight representation with latent diffusion, decode it to LoRA, and reuse it
+  runtime_short: Sample by diffusion and decode one adapter per task.
   role: method
   paper: https://proceedings.iclr.cc/paper_files/paper/2026/hash/fc7c087b5e965075c8946b9ff57e3d64-Abstract-Conference.html
   paper_pdf: https://proceedings.iclr.cc/paper_files/paper/2026/file/fc7c087b5e965075c8946b9ff57e3d64-Paper-Conference.pdf
@@ -1456,11 +1621,13 @@ entries:
   context_source:
   - prompt
   context_source_detail: Current long-context test prompt
+  context_source_short: Long test prompt
   carrier:
   - LoRA
   runtime:
   - TTT
   runtime_detail: Initialize a prompt-specific LoRA, optimize its B factor with self-supervised SGD, and discard it after answering
+  runtime_short: Initialize from the prompt, fine-tune, then discard after answering.
   role: method
   paper: https://aclanthology.org/2026.emnlp-main.271/
   paper_pdf: https://aclanthology.org/2026.emnlp-main.271.pdf
@@ -1481,12 +1648,14 @@ entries:
   context_source:
   - profile/history
   context_source_detail: A fixed user profile, or a history summary plus past interactions retrieved for the current request
+  context_source_short: User profile or retrieved history
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   - query-conditioned
   runtime_detail: Reuse the LoRA for a fixed profile, or generate it from the profile assembled for the current request
+  runtime_short: Reuse for a fixed profile or regenerate per request.
   role: domain-adaptation
   paper: https://arxiv.org/abs/2510.16282
   paper_pdf: https://arxiv.org/pdf/2510.16282
@@ -1508,12 +1677,14 @@ entries:
   - prompt
   - denoising-state
   context_source_detail: Generation prompt, initial noise or current denoising latent, and timestep
+  context_source_short: Prompt, denoising state and timestep
   carrier:
   - LoRA
   runtime:
   - step-conditioned
   - instance-conditioned
   runtime_detail: Generate LoRA at each denoising step by default, at selected stages, or once at the start of a sample
+  runtime_short: Generate at each denoising step by default, or at longer intervals.
   role: domain-adaptation
   paper: http://arxiv.org/abs/2601.15968
   paper_pdf: https://arxiv.org/pdf/2601.15968
@@ -1533,17 +1704,20 @@ entries:
   subcategory: repository adaptation
   context_source:
   - code
-  context_source_detail: Repository source snapshots or chronological production-code diffs
+  context_source_detail: A repository snapshot for Static and for initializing Evo, followed in Evo by chronological production-code diffs
+  context_source_short: Repository snapshot, then code changes in Evo
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   - recurrent
   runtime_detail: Compile once per snapshot in Static, or update the GRU state and refresh the LoRA per commit in Evo
+  runtime_short: Compile per snapshot. Evo updates the recurrent state and LoRA per commit.
   role: domain-adaptation
   paper: https://arxiv.org/abs/2606.06492
   paper_pdf: https://arxiv.org/pdf/2606.06492
-  code: https://lilianahotsko.com/Code2LoRA/
+  code: null
+  project: https://lilianahotsko.com/Code2LoRA/
   status: preprint
   notes: Classified from the supplied corpus.
 - id: prompt2effect
@@ -1560,12 +1734,14 @@ entries:
   context_source:
   - task-description
   context_source_detail: Text describing the video effect plus frozen base-weight tokens. The source image goes to the video model
+  context_source_short: Text describing the video effect
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   - TTT
   runtime_detail: Generate and reuse one LoRA per effect, with optional test-time gradient refinement
+  runtime_short: Generate per effect and reuse. Optional fine-tuning can refine it.
   role: domain-adaptation
   paper: https://arxiv.org/abs/2606.13971
   doi: 10.1007/978-3-032-37383-0_28
@@ -1588,11 +1764,13 @@ entries:
   - profile/history
   - demonstrations
   context_source_detail: Representative examples of a user's requests and desired responses
+  context_source_short: User requests and preferred responses
   carrier:
   - LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Generate a personalized LoRA once or infrequently on-device and reuse it for later requests
+  runtime_short: Generate on device and reuse across the user’s requests.
   role: domain-adaptation
   paper: https://arxiv.org/abs/2609.24979
   paper_pdf: https://arxiv.org/pdf/2609.24979
@@ -1612,12 +1790,14 @@ entries:
   subcategory: instruction-conditioned audio adaptation
   context_source:
   - task-description
-  context_source_detail: Text task instruction. The adapted model reads the audio
+  context_source_detail: Text task instructions for the generator. Audio goes to the adapted model
+  context_source_short: Text instructions
   carrier:
   - LoRA
   runtime:
   - instance-conditioned
-  runtime_detail: Generate a LoRA for the requested instruction. The same instruction can reuse the same weights
+  runtime_detail: Generate an instruction-specific LoRA and apply it while the audio language model processes the input
+  runtime_short: Generate from the instruction. The adapted model processes audio.
   role: domain-adaptation
   paper: https://arxiv.org/abs/2610.34413
   paper_pdf: https://arxiv.org/pdf/2610.34413
@@ -1638,14 +1818,17 @@ entries:
   context_source:
   - profile/history
   context_source_detail: Chronological chunks of user query–response interactions
+  context_source_short: User interactions over time
   carrier:
   - latent-state
   - LoRA
   carrier_detail: Persistent preference tokens and personalized LoRA
+  carrier_short: Preference tokens → LoRA
   runtime:
   - one-shot-reusable
   - recurrent
   runtime_detail: Generate from the full history or refresh from a recurrent state. An optional surprise threshold batches updates
+  runtime_short: Compile the full history or update preferences as interactions arrive.
   role: domain-adaptation
   paper: https://arxiv.org/abs/2611.30134
   paper_pdf: https://arxiv.org/pdf/2611.30134
@@ -1666,11 +1849,13 @@ entries:
   context_source:
   - text-evidence
   context_source_detail: External text facts available at forecast time. The forecaster reads the numerical history
+  context_source_short: Text available at forecast time
   carrier:
   - LoRA
   runtime:
   - instance-conditioned
   runtime_detail: Generate a temporary LoRA for the current forecast. Use the base model when text is absent
+  runtime_short: Generate per forecast. Fall back to the base model without text.
   role: domain-adaptation
   paper: https://arxiv.org/abs/2611.34206
   paper_pdf: https://arxiv.org/pdf/2611.34206
@@ -1691,14 +1876,17 @@ entries:
   context_source:
   - task-description
   context_source_detail: Natural-language robot-control task descriptions
+  context_source_short: Robot task descriptions
   carrier:
   - full-network
   - policy-weights
   carrier_detail: Complete compact robot-control policy
+  carrier_short: Policy network
   runtime:
   - one-shot-reusable
   - program-synthesis
   runtime_detail: Instantiate a policy once per task, then run the generated network directly in the control loop
+  runtime_short: Generate once per task and run the policy directly.
   role: method
   paper: https://doi.org/10.24963/ijcai.2026/837
   paper_pdf: https://www.ijcai.org/proceedings/2026/0837.pdf
@@ -1718,14 +1906,18 @@ entries:
   subcategory: programmatic weights
   context_source:
   - rules/specification
-  context_source_detail: Natural-language fuzzy-function specification and its generated pseudo-program
+  - demonstrations
+  context_source_detail: Natural-language function specification with optional input–output examples
+  context_source_short: Function description and optional examples
   carrier:
   - LoRA
-  carrier_detail: LoRA plus a discrete pseudo-program
+  carrier_detail: LoRA and a discrete pseudo-program produced by the compiler
+  carrier_short: LoRA + pseudo-program
   runtime:
   - program-synthesis
   - one-shot-reusable
   runtime_detail: Compile once per function. Execute repeatedly with the LoRA and pseudo-program on a frozen shared interpreter
+  runtime_short: Compile once and execute on a shared interpreter.
   role: method
   paper: https://arxiv.org/abs/2607.02512
   paper_pdf: https://arxiv.org/pdf/2607.02512
@@ -1748,44 +1940,20 @@ entries:
   - trajectory/experience
   - document
   context_source_detail: Few-shot support examples, an initial RL rollout, or a text prefix, depending on the task
+  context_source_short: Examples, a rollout or a text prefix
   carrier:
   - full-network
   - FiLM
   - LoRA
   carrier_detail: Complete small-network weights, FiLM modulation, or LoRA
+  carrier_short: Full network, FiLM or LoRA
   runtime:
   - one-shot-reusable
   runtime_detail: Generate the specialist or adaptation once per support context and reuse it for held-out inputs
+  runtime_short: Generate once per support set and evaluate on new inputs.
   role: analysis
   paper: https://arxiv.org/abs/2608.21386
   paper_pdf: https://arxiv.org/pdf/2608.21386
-  code: null
-  status: preprint
-  notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
-- id: moegen
-  short_name: "MoEGen"
-  arxiv_id: "2608.03275"
-  arxiv_v1_date: "2026-08-04"
-  arxiv_v1_url: "https://arxiv.org/abs/2608.03275v1"
-  title: 'MoEGen: Mixture-of-Experts for Instance-Adaptive LoRA Generation'
-  year: 2026
-  venue: arXiv
-  scope: adjacent
-  primary_category: executable-specialist
-  secondary_categories:
-  - skill-behavior
-  subcategory: instance-adaptive generation
-  context_source:
-  - query
-  context_source_detail: Current input prompt
-  carrier:
-  - LoRA
-  runtime:
-  - query-conditioned
-  runtime_detail: Route among expert codes and generate an instance-specific LoRA for the frozen backbone
-  role: method
-  paper: https://arxiv.org/abs/2608.03275
-  paper_pdf: https://arxiv.org/pdf/2608.03275
   code: null
   status: preprint
   notes: Classified from the supplied corpus; verify implementation details before promoting boundary cases.
@@ -1803,12 +1971,15 @@ entries:
   context_source:
   - demonstrations
   context_source_detail: Support-set input–output examples, optionally with a transformation ID
+  context_source_short: Input–output examples and optional task ID
   carrier:
   - full-network
   carrier_detail: Complete standalone predictor
+  carrier_short: Full network
   runtime:
   - one-shot-reusable
   runtime_detail: Generate the full predictor once per support set and reuse it for new inputs to the same transformation
+  runtime_short: Generate once per support set and reuse for the same transformation.
   role: method
   paper: https://arxiv.org/abs/2610.00820
   paper_pdf: https://arxiv.org/pdf/2610.00820
@@ -1829,13 +2000,16 @@ entries:
   context_source:
   - rules/specification
   context_source_detail: PRISM environment model, PCTL property, and target network interface
+  context_source_short: Environment model, goal and policy interface
   carrier:
   - full-network
   - policy-weights
   carrier_detail: Complete deterministic policy network
+  carrier_short: Policy network
   runtime:
   - program-synthesis
   runtime_detail: Write the policy weights, verify them with model checking, and repair them as needed before deployment
+  runtime_short: Generate and verify the policy. Repair it if needed.
   role: method
   paper: https://arxiv.org/abs/2611.11604
   paper_pdf: https://arxiv.org/pdf/2611.11604
@@ -1856,14 +2030,17 @@ entries:
   context_source:
   - rules/specification
   - code
-  context_source_detail: Game mechanics source code, episode rules, and starting observations
+  context_source_detail: Game rules, simulator code with held-out levels removed, and initial observations from support levels
+  context_source_short: Game rules, simulator code and starts from support levels
   carrier:
   - full-network
   - policy-weights
-  carrier_detail: Complete recurrent policy network
+  carrier_detail: Complete policy network, recurrent in the main setting
+  carrier_short: Policy network
   runtime:
   - program-synthesis
   runtime_detail: Write the policy once or revise it with execution feedback, then deploy the fixed weights
+  runtime_short: Write or revise the policy, then deploy fixed weights.
   role: method
   paper: https://arxiv.org/abs/2611.16981
   paper_pdf: https://arxiv.org/pdf/2611.16981
